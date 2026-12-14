@@ -96,6 +96,7 @@
 .tree.pine{inset:auto;left:89.773%;top:11.265%;width:10.227%;height:69.394%;transform-origin:58.0% 97.9%}
 .lay.aur{bottom:auto;height:31.24%;width:100%}
 .lay.aur{will-change:transform}
+.pimg{margin:0 0 10px;position:relative}#pop .x{z-index:3}.pimg img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px 14px 11px 13px;border:1.5px solid var(--ink2)}.pimg figcaption{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:999px;background:rgba(250,246,238,.92);font-size:12px;font-weight:600;color:var(--ink)}
 </style>
 <header class="hero" id="top">
   <div class="stage intro0" id="stage">
@@ -241,7 +242,7 @@ html.still .ronn{animation-play-state:paused}@media(prefers-reduced-motion:reduc
    <p class="kick">Bastu · öppnar augusti 2027</p>
    <h2 id="bH">Basta tillsammans eller ha bastun för er själva</h2>
    <p>Bastun eldas med ved och står bland tall, rönn och ljung i bastuträdgården, med eldplats, tjärn och kallbad. Pass på 2 timmar mellan 16 och 22.</p>
-   <div><div class="optrow"><span>Gemensam bastu · en plats av 12</span><b>250 kr</b></div><div class="optrow"><span>Hela bastun · upp till 8 personer</span><b>1 200 kr</b></div></div>
+   <div><div class="optrow"><span>Gemensam bastu · en plats av 10</span><b>250 kr</b></div><div class="optrow"><span>Hela bastun · upp till 10 personer</span><b>1 200 kr</b></div></div>
    <div class="bwrap"><a class="btn light" href="bastu/index.html#boka">Välj tid →</a><a class="link" style="color:var(--lind)" href="bastu/index.html">Läs mer om bastun</a><span class="note" aria-hidden="true">Psst – bastun är varm!</span></div>
   </div>
   <div class="bimg"><img src="img/b-bastu.webp" srcset="img/b-bastu-s.webp 800w, img/b-bastu.webp 1400w" sizes="(max-width:700px) 60vw, 45vw" alt="Tecknad bild: två personer i morgonrockar går på en träspång mot tre fyrkantiga kallbad, bredvid den lilla röda bastun, eldplatsen och tjärnen." loading="lazy" decoding="async"></div>
@@ -463,7 +464,7 @@ list.innerHTML=P.map(p=>`<li><button data-n="${p.n}"><i>${p.n}</i><span>${p.t}<s
 const pop=document.createElement('div');pop.className='pop';pop.id='pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-labelledby','popH');pop.hidden=true;map.appendChild(pop);
 let open=null;
 function show(n,focus){const p=P.find(q=>q.n===n);open=n;
- pop.innerHTML=`<button class="x" aria-label="Stäng">✕</button>${p.soon?'<span class="soon">'+p.s+'</span>':'<p class="kick" style="margin:0">'+p.s+'</p>'}<h3 id="popH" style="margin-top:8px">${p.t}</h3><p>${p.d}</p>${p.c?`<a class="btn" href="${p.h}">${p.c} →</a>`:''}`;
+ pop.innerHTML=`<button class="x" aria-label="Stäng">✕</button>${p.img?`<figure class="pimg"><img src="img/${p.img}-s.webp" alt="${p.cap}" loading="lazy"><figcaption>${p.cap.split(':')[0]}</figcaption></figure>`:''}${p.soon?'<span class="soon">'+p.s+'</span>':'<p class="kick" style="margin:0">'+p.s+'</p>'}<h3 id="popH" style="margin-top:8px">${p.t}</h3><p>${p.d}</p>${p.c?`<a class="btn" href="${p.h}">${p.c} →</a>`:''}`;
  pop.hidden=false;const mw=map.clientWidth,mh=map.clientHeight;const px=p.x/100*mw,py=p.y/100*mh;
  if(innerWidth>760){let l=p.x>70?px-300:px+28;let t=Math.min(Math.max(py-140,12),mh-pop.offsetHeight-12);pop.style.left=l+'px';pop.style.top=t+'px';}else{pop.style.left='';pop.style.top='';}
  document.querySelectorAll('.pin').forEach(b=>b.setAttribute('aria-expanded',b.id==='pin'+n));

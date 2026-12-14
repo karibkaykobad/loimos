@@ -29,7 +29,7 @@
  <div class="sechead"><div><p class="kick">Boende</p><h2 id="boH">Sova över på Holmön</h2><p class="lead">Tält i skogen, lägenheten på gården – eller ett av öns vandrarhem.</p></div></div>
  <div class="photos">
   <figure class="pcard"><img src="../img/b-camping.webp" srcset="../img/b-camping-s.webp 800w, ../img/b-camping.webp 1400w" sizes="(max-width:700px) 60vw, 45vw" alt="" loading="lazy" decoding="async"><figcaption><span class="tag">Boka här</span><h3>Tältplats i skogen</h3><p>Eldstad, utedass och servicehus. 150 kr per person och dygn.</p></figcaption></figure>
-  <figure class="pcard"><img src="../img/f-logen.webp" srcset="../img/f-logen-s.webp 800w, ../img/f-logen.webp 1400w" sizes="(max-width:700px) 60vw, 45vw" alt="Foto: gården med Logen och gårdshusen en höstdag." loading="lazy" decoding="async"><figcaption><span class="tag">Boka här</span><h3>Lägenheten</h3><p>3 rum och kök med 6 bäddar. 1 200 kr per natt. <a href="#lagenhet" class="link" data-lgh>Välj lägenheten</a></p></figcaption></figure>
+  <figure class="pcard"><img src="../img/f-logen.webp" srcset="../img/f-logen-s.webp 800w, ../img/f-logen.webp 1400w" sizes="(max-width:700px) 60vw, 45vw" alt="Foto: gården med Logen och gårdshusen en höstdag." loading="lazy" decoding="async"><figcaption><span class="tag">Boka här</span><h3>Lägenheten</h3><p>Två sovrum och kök, 6 bäddar. 2 250 kr per natt – eller 750 kr för ett rum med två bäddar. <a href="#lagenhet" class="link" data-lgh>Välj lägenheten</a></p></figcaption></figure>
   <figure class="pcard"><img src="../img/f-fyr.webp" srcset="../img/f-fyr-s.webp 800w, ../img/f-fyr.webp 1400w" sizes="(max-width:700px) 60vw, 45vw" alt="Foto: Berguddens svarta fyr mot kvällshimlen." loading="lazy" decoding="async"><figcaption><span class="tag">Andra på ön</span><h3>Vandrarhem på ön</h3><p><a class="link" href="https://www.swedishtouristassociation.com/facilities/stf-berguddens-fyrvaktarbostader/" rel="noopener" target="_blank">STF Berguddens fyr ↗</a><br><a class="link" href="https://www.swedishtouristassociation.com/facilities/stf-holmons-prastgard/" rel="noopener" target="_blank">STF Holmöns prästgård ↗</a><br>Bokas direkt hos STF.</p></figcaption></figure>
  </div>
 </section>
@@ -44,30 +44,33 @@ const {Flow,fmt,fmtShort,addDays,kr,counter,bindCounter,parse,iso}=L;
 const FULL=new Set(['2027-06-25','2027-06-26','2027-07-02','2027-07-03','2027-07-09','2027-07-10','2027-07-16','2027-08-06','2027-08-07']);
 const CAL=L.calendar({busy:FULL,min:'2027-06-01',max:'2027-08-31',start:'datum',len:'natter',month:'cm',what:'natt'});
 const per=st=>st.datum?`Ankomst ${fmt(st.datum,{weekday:'short',day:'numeric',month:'long'})} – avresa ${fmt(addDays(st.datum,st.natter),{weekday:'short',day:'numeric',month:'long'})} · ${st.natter} ${st.natter>1?'nätter':'natt'}`:'Välj ankomstdagen i kalendern.';
+const NAMN={talt:['Tältplats','Naturcamping i skogen'],lgh:['Hela lägenheten','Två sovrum och kök, 6 bäddar'],rum:['Ett rum i lägenheten','2 bäddar']};
+const PRISTXT={talt:'150 kr per person och dygn',lgh:'2 250 kr per natt',rum:'750 kr per natt'};
+const pris=st=>st.typ==='lgh'?2250*st.natter:st.typ==='rum'?750*st.natter:150*st.antal*st.natter;
 const CF=Flow(document.getElementById('boka'),{
  takenWord:'nätter', takenNew:'nya nätter', takenTitle:'Datumen hann bli upptagna', takenAction:'Välj andra nätter',
  stepLabel:'Välj boende', title:'Boka boende', intro:'Välj tältplats eller lägenheten, när ni kommer och hur många ni är.',
- initial:{cm:'2027-06',datum:'',natter:2,antal:2,typ:(location.hash==='#lagenhet'?'lgh':'talt')},
+ initial:{cm:'2027-06',datum:'',natter:2,antal:2,typ:(location.hash==='#lagenhet'?'lgh':location.hash==='#rum'?'rum':'talt')},
  choose(el,st,re,errs){
-  const maxP=st.typ==='lgh'?6:6;
-  el.innerHTML=`<div class="grp"><h3>1. Hur vill ni bo?</h3><div class="opts" role="radiogroup" aria-label="Boende">${[['talt','Tältplats','I skogen nära stranden · eget tält','150 kr','/ person och dygn'],['lgh','Lägenheten','3 rum och kök i Gårdshuset · 6 bäddar','1 200 kr','/ natt']].map(([k,t,d,p,u])=>`<button type="button" class="opt" role="radio" data-bo="${k}" aria-checked="${st.typ===k}"><b>${t}</b><span>${d}</span><span class="price">${p} <span class="demo">${u}</span></span></button>`).join('')}</div></div>
+  const maxP=st.typ==='rum'?2:6; if(st.antal>maxP)st.antal=maxP;
+  el.innerHTML=`<div class="grp"><h3>1. Hur vill ni bo?</h3><div class="opts" role="radiogroup" aria-label="Boende">${[['talt','Tältplats','I skogen nära stranden · eget tält','150 kr','/ person och dygn'],['lgh','Hela lägenheten','Två sovrum och kök · 6 bäddar, dusch och toalett','2 250 kr','/ natt'],['rum','Ett rum i lägenheten','Sovrum med 2 bäddar · delat kök och dusch','750 kr','/ natt']].map(([k,t,d,p,u])=>`<button type="button" class="opt" role="radio" data-bo="${k}" aria-checked="${st.typ===k}"><b>${t}</b><span>${d}</span><span class="price">${p} <span class="demo">${u}</span></span></button>`).join('')}</div></div>
   <div class="grp"><h3>2. När kommer ni och hur länge?</h3><p class="hint" style="margin-top:-4px">Välj ankomstdagen. Antal nätter fyller i resten. Säsongen är juni–augusti 2027.</p>
    <div class="calwrap">${CAL.html(st)}
     <div class="calside"><div class="field"><span style="font-weight:500">Antal nätter</span>${counter('nt',st.natter,1,7,'Antal nätter')}</div>
-     <div class="field"><span style="font-weight:500">Antal personer</span>${counter('pp',st.antal,1,6,'Antal personer')}<p class="hint">${st.typ==='lgh'?'Max 6 personer i lägenheten.':'Max 6 personer per tältplats.'}</p></div>
+     <div class="field"><span style="font-weight:500">Antal personer</span>${counter('pp',st.antal,1,maxP,'Antal personer')}<p class="hint">${st.typ==='lgh'?'Max 6 personer i lägenheten.':st.typ==='rum'?'Max 2 personer i rummet.':'Max 6 personer per tältplats.'}</p></div>
      <div class="period" aria-live="polite"><span class="kick" style="margin:0">Er period</span><b>${per(st)}</b></div>
      <p class="err" id="e-datum">${(errs&&errs.datum)||''}</p></div></div></div>`;
   CAL.bind(el,st,re);
   el.querySelectorAll('[data-bo]').forEach(b=>b.onclick=()=>{st.typ=b.dataset.bo;re();});
-  bindCounter(el,'nt',()=>st.natter,v=>st.natter=v,1,7,re);bindCounter(el,'pp',()=>st.antal,v=>st.antal=v,1,6,re);
+  bindCounter(el,'nt',()=>st.natter,v=>st.natter=v,1,7,re);bindCounter(el,'pp',()=>st.antal,v=>st.antal=v,1,maxP,re);
  },
  validate:st=>!st.datum?{datum:'Välj ankomstdagen i kalendern.',_:'Välj vilken dag ni kommer.'}:CAL.clash(st)?{datum:'Någon av nätterna är fullbokad. Välj en annan ankomstdag eller färre nätter.',_:'Någon natt är fullbokad – se kalendern.'}:{},
- summary:st=>[st.typ==='lgh'?['Lägenheten','3 rum och kök']:['Tältplats','Naturcamping i skogen'],st.datum&&[fmt(st.datum,{day:'numeric',month:'long'})+' – '+fmt(addDays(st.datum,st.natter),{day:'numeric',month:'long',year:'numeric'}),st.natter+(st.natter>1?' nätter':' natt')],[st.antal+' personer',st.typ==='lgh'?'1 200 kr per natt':'150 kr per person och dygn']],
- total:st=>st.typ==='lgh'?1200*st.natter:150*st.antal*st.natter,
- review:st=>[['Boende',st.typ==='lgh'?'Lägenheten, 3 rum och kök':'Tältplats i skogen',0],['Ankomst',fmt(st.datum),0],['Nätter',st.natter+(st.natter>1?' nätter':' natt')+', avresa '+fmt(addDays(st.datum,st.natter),{day:'numeric',month:'long'}),0],['Antal',st.antal+' personer',0]],
- info:'Incheckning från kl. 14. Ta med eget tält. Ställs färjan in flyttar vi er bokning utan kostnad.',
- toBooking:st=>({typ:'camping',vad:st.typ==='lgh'?'Lägenheten':'Tältplats',datum:st.datum,tid:st.natter+(st.natter>1?' nätter':' natt'),antal:st.antal,pris:st.typ==='lgh'?1200*st.natter:150*st.antal*st.natter}),
- doneTitle:st=>`Tack ${st.namn.split(' ')[0]} – ${st.typ==='lgh'?'lägenheten':'tältplatsen'} är bokad!`,
+ summary:st=>[NAMN[st.typ],st.datum&&[fmt(st.datum,{day:'numeric',month:'long'})+' – '+fmt(addDays(st.datum,st.natter),{day:'numeric',month:'long',year:'numeric'}),st.natter+(st.natter>1?' nätter':' natt')],[st.antal+' personer',PRISTXT[st.typ]]],
+ total:st=>pris(st),
+ review:st=>[['Boende',NAMN[st.typ][0]+', '+NAMN[st.typ][1].toLowerCase(),0],['Ankomst',fmt(st.datum),0],['Nätter',st.natter+(st.natter>1?' nätter':' natt')+', avresa '+fmt(addDays(st.datum,st.natter),{day:'numeric',month:'long'}),0],['Antal',st.antal+' personer',0]],
+ info:'Incheckning från kl. 14. Till tältplatsen tar ni med eget tält. Ställs färjan in flyttar vi er bokning utan kostnad.',
+ toBooking:st=>({typ:'camping',vad:NAMN[st.typ][0],datum:st.datum,tid:st.natter+(st.natter>1?' nätter':' natt'),antal:st.antal,pris:pris(st)}),
+ doneTitle:st=>`Tack ${st.namn.split(' ')[0]} – ${st.typ==='lgh'?'lägenheten är bokad':st.typ==='rum'?'rummet är bokat':'tältplatsen är bokad'}!`,
  doneNext:['Ta färjan från Norrfjärden – den är gratis och tar ca 45 minuter.','Tältplats: ta med eget tält och sovsäck. Lägenheten: lakan och handdukar finns.']
 });
 

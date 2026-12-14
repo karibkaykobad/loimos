@@ -141,8 +141,8 @@ function drawWeek(all,ql){
  const cols=days.map(d=>{
   const evs=EV.filter(e=>e.d===d);
   const items=vis.filter(b=>Array.from({length:span(b)},(_,i)=>addDays(b.datum,i)).includes(d)).sort((x,y)=>String(x.tid).localeCompare(String(y.tid)));
-  const load=items.filter(b=>b.typ==='bastu'&&b.status!=='Avbokad').reduce((s,b)=>s+(b.vad==='Hela bastun'?12:b.antal),0);
-  const pct=Math.min(100,Math.round(load/36*100));
+  const load=items.filter(b=>b.typ==='bastu'&&b.status!=='Avbokad').reduce((s,b)=>s+(b.vad==='Hela bastun'?10:b.antal),0);
+  const pct=Math.min(100,Math.round(load/30*100));
   return `<div class="wday${d===today?' now':''}${items.length||evs.length?'':' empty'}"><div class="wh"><b>${esc(fmt(d,{weekday:'short'}))}</b><span>${esc(fmt(d,{day:'numeric',month:'short'}))}</span>
    <div class="load" role="img" aria-label="Bastun ${pct} procent bokad"><i style="width:${pct}%"></i></div><small>Bastu ${pct}%</small></div>
    ${evs.map(e=>`<div class="chip c-event" role="note" aria-label="Event: ${esc(e.t)}, ${esc(e.tid)}, ${esc(e.var)}"><span class="ct">Event · ${esc(e.tid)}</span><b>${esc(e.t)}</b><small>${esc(e.var)}${clash(d,e)?' · <strong class="warn">krockar med bokning</strong>':''}</small></div>`).join('')}${items.length||evs.length?items.map(b=>{const first=b.datum===d,cont=!first;return `<button type="button" class="chip c-${b.typ}${b.status==='Avbokad'?' cx':''}${b.status==='Ny förfrågan'?' req':''}" data-id="${b.id}" aria-current="${sel===b.id}" aria-label="${esc(b.namn)}, ${esc(b.vad)}, ${esc(b.status)}${cont?', fortsätter':''}"><span class="ct">${b.typ==='bastu'?esc(b.tid):cont?'forts.':esc(typTxt[b.typ])}</span><b>${esc(b.namn)}</b><small>${esc(b.vad.replace('Paket: ',''))} · ${b.antal}</small></button>`}).join(''):'<p class="none">Inget bokat</p>'}</div>`;}).join('');

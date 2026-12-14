@@ -61,28 +61,28 @@ const BOOK = [
 const NAV = [['bastu','Bastu','bastu/index.html'],['upplevelser','Upplevelser','upplevelser/index.html'],['camping','Boende','camping/index.html'],['event','Event','event/index.html'],['hela','Hela Loimos','hela-loimos/index.html']];
 
 const PLACES = [
- {n:1,t:'Färjan & hamnen',x:7.5,y:84,d:'Gratis färja från Norrfjärden, ca 45 minuter. Från hamnen är det 500 meter – följ stranden och skogsstigen till bron.',s:'Här börjar de flesta'},
- {n:2,t:'Parkeringen',x:51.8,y:68.5,d:'Kommer du med bil? Parkera här och följ stigen över bron upp till bastuträdgården.',s:'För dig med bil'},
- {n:3,t:'Stranden & havet',x:6.4,y:46,d:'Sandstranden nedanför gården, där bäcken rinner ut i havet. Ta ett dopp mellan bastupassen.',s:'Havsdopp året runt'},
- {n:4,t:'Campingen i skogen',x:21.5,y:79.5,d:'Tältplats bland granarna med eldstad och en liten stuga.',s:'150 kr per person och dygn',c:'Välj datum',h:'camping/index.html'},
- {n:5,t:'Gläntan',x:30.6,y:70.5,d:'En meditationsplats i skogen, med trädäck och kuddar mitt bland granarna.',s:'Stillhet och yoga ute'},
+ {n:1,t:'Färjan & hamnen',x:7.5,y:84,d:'Gratis färja från Norrfjärden, ca 45 minuter. Från hamnen är det 500 meter – följ stranden och skogsstigen till bron.',s:'Här börjar de flesta',img:'h-farja',cap:'Tecknad: färjan över Kvarken'},
+ {n:2,t:'Parkeringen',x:51.8,y:68.5,d:'Kommer du med bil? Parkera här och följ stigen över bron upp till bastuträdgården.',s:'För dig med bil',img:'f-bron',cap:'Foto: bron och vägen mot parkeringen'},
+ {n:3,t:'Stranden & havet',x:6.4,y:46,d:'Sandstranden nedanför gården, där bäcken rinner ut i havet. Ta ett dopp mellan bastupassen.',s:'Havsdopp året runt',img:'f-solnedgang',cap:'Foto: solnedgång från klipporna på Holmön'},
+ {n:4,t:'Campingen i skogen',x:21.5,y:79.5,d:'Tältplats bland granarna med eldstad och en liten stuga.',s:'150 kr per person och dygn',c:'Välj datum',h:'camping/index.html',img:'b-camping',cap:'Tecknad: tältplatsen i skogen'},
+ {n:5,t:'Gläntan',x:30.6,y:70.5,d:'En meditationsplats i skogen, med trädäck och kuddar mitt bland granarna.',s:'Stillhet och yoga ute',img:'p-reset',cap:'Så blir det: Gläntan'},
  {n:6,t:'Skogsträdgården',x:28.6,y:51,d:'Fruktträd och hagtorn vid bäcken – och en golfgreen till.',s:'Vid bäcken'},
- {n:7,t:'Yogastudion & uteserveringen',x:53.4,y:37.5,d:'Ljus yogastudio i Logens södra del, och ett trädäck med uteservering mot bäcken.',s:'Ingår när ni hyr hela Loimos',c:'Läs om lokalerna',h:'hela-loimos/index.html'},
- {n:8,t:'Logen – chill bar',x:51.4,y:13.6,d:'Baren i Logens åttakantiga gavel, med utsikt åt alla håll. Lägenheter och kök ligger i mittdelen.',s:'Fest, kickoff, bröllop',c:'Skicka intresseanmälan',h:'hela-loimos/index.html'},
+ {n:7,t:'Yogastudion & uteserveringen',x:53.4,y:37.5,d:'Ljus yogastudio i Logens södra del, och ett trädäck med uteservering mot bäcken.',s:'Ingår när ni hyr hela Loimos',c:'Läs om lokalerna',h:'hela-loimos/index.html',img:'f-yoga',cap:'Foto: yogaklass i studion'},
+ {n:8,t:'Logen – chill bar',x:51.4,y:13.6,d:'Baren i Logens åttakantiga gavel, med utsikt åt alla håll. Lägenheter och kök ligger i mittdelen.',s:'Fest, kickoff, bröllop',c:'Skicka intresseanmälan',h:'hela-loimos/index.html',img:'f-panget',cap:'Foto: Kafé Panget och trädäcket idag'},
  {n:9,t:'Uteköket',x:61.5,y:11.6,d:'Grill, pizzaugn och långbord för mat över öppen eld.',s:'Ingår i flera paket',c:'Se upplevelser',h:'upplevelser/index.html'},
- {n:10,t:'Paviljongen & scenen',x:62.2,y:27,d:'Dansbanan där många på ön har glada minnen – nu med scen för musik och dans.',s:'Dans och livemusik',c:'Se event',h:'event/index.html'},
- {n:11,t:'Gårdshuset & orangeriet',x:69.7,y:41.5,d:'Det gamla huset blir gårdshus med ett orangeri längs framsidan. Här håller vi på att bygga.',s:'Byggs om',soon:1},
+ {n:10,t:'Paviljongen & scenen',x:62.2,y:27,d:'Dansbanan där många på ön har glada minnen – nu med scen för musik och dans.',s:'Dans och livemusik',c:'Se event',h:'event/index.html',img:'f-dansbanan',cap:'Foto: dansbanan en sommardag'},
+ {n:11,t:'Gårdshuset & orangeriet',x:69.7,y:41.5,d:'Det gamla huset blir gårdshus med ett orangeri längs framsidan. Här håller vi på att bygga.',s:'Byggs om',soon:1,img:'f-logen',cap:'Foto: gårdshusen idag – här byggs det om'},
  {n:12,t:'Odlingen & lekplatsen',x:90.6,y:53.5,d:'Odlingslotter, hallonbuskar och en lekplats med gungor, rutschkana och sandlåda.',s:'För stora och små'},
- {n:13,t:'Bastun',x:74.2,y:21.8,d:'Vedeldad bastu mitt i bastuträdgården, med eldplats och vilplatser runt omkring.',s:'Öppnar augusti 2027',c:'Välj tid',h:'bastu/index.html#boka',soon:1},
- {n:14,t:'Kallbadet',x:76.8,y:10.2,d:'Tre kallbad på ett trädäck, alldeles intill bastun.',s:'Öppnar augusti 2027',c:'Boka bastu',h:'bastu/index.html#boka',soon:1},
+ {n:13,t:'Bastun',x:74.2,y:21.8,d:'Vedeldad bastu mitt i bastuträdgården, med eldplats och vilplatser runt omkring.',s:'Öppnar augusti 2027',c:'Välj tid',h:'bastu/index.html#boka',soon:1,img:'b-bastu',cap:'Så blir det: bastun och kallbaden'},
+ {n:14,t:'Kallbadet',x:76.8,y:10.2,d:'Tre kallbad på ett trädäck, alldeles intill bastun.',s:'Öppnar augusti 2027',c:'Boka bastu',h:'bastu/index.html#boka',soon:1,img:'b-bastu',cap:'Så blir det: kallbaden vid bastun'},
  {n:15,t:'Tjärnen & vilplatsen',x:87.6,y:18.4,d:'En lugn tjärn med brygga, och en stenring under ett träd där man svalkar sig efter bastun.',s:'I bastuträdgården',soon:1},
  {n:16,t:'SUP & badstigen',x:15.6,y:13.5,d:'Paddla SUP längs stranden. Badstigen går längs staketet och vidare upp i skogen.',s:'Vid stranden'},
- {n:17,t:'Sanden – tält & golf',x:31.6,y:17.4,d:'Tältplats på sanden, eldstad och en liten golfgreen med havsutsikt.',s:'Tältplats och kortgolf',c:'Välj datum',h:'camping/index.html'},
- {n:18,t:'Mot Berguddens fyr',x:95.2,y:86,d:'En vandring längs kusten till Berguddens fyr – perfekt innan eller efter bastun.',s:'Vandring'}];
+ {n:17,t:'Sanden – tält & golf',x:31.6,y:17.4,d:'Tältplats på sanden, eldstad och en liten golfgreen med havsutsikt.',s:'Tältplats och kortgolf',c:'Välj datum',h:'camping/index.html',img:'b-camping',cap:'Tecknad: tält och eldstad'},
+ {n:18,t:'Mot Berguddens fyr',x:95.2,y:86,d:'En vandring längs kusten till Berguddens fyr – perfekt innan eller efter bastun.',s:'Vandring',img:'f-fyr',cap:'Foto: Berguddens fyr'}];
 
 const PACKAGES = [
  {id:'reset',name:'Reset',img:'img/p-reset.webp',alt:'Tecknad bild: fyra personer i filtar sitter på kuddar på ett runt trädäck i en solig glänta bland granar, en ledare står framför dem, cyklar lutar mot en gran och bastun skymtar i bakgrunden.',short:'Ett dygn av återhämtning: bastu, focusing somatics, vandring och vegetarisk middag.',incl:['Övernattning på Prästgården','Focusing somatics, gruppklass','Bastu och välkomstbubbel','Picknickväska för lunchvandring','Vegetarisk middag','Karta över vandringsleder och cykel'],price:2400,unit:'person',max:12,dates:['2027-09-18','2027-10-02','2027-11-06']},
- {id:'sot',name:'Söt tand',img:'img/p-sot.webp',alt:'Tecknad bild: kanelbullar, bärpaj och saft på ett bord vid ett rött staket, tre cyklar med korgar och två cyklister på grusvägen mot havet.',short:'Smaka Holmön: fyra smakstopp på cykel och middag över öppen eld innan färjan hem.',incl:['Båtmuseet med hemrökt sik','Fyra smakstopp runt ön','Picknickkorg med kaffe och kaka','Cykel och vandringskarta','Middag över öppen eld på Loimos'],price:580,unit:'person',max:16,dates:['2027-06-05','2027-07-03','2027-08-07']},
+ {id:'sot',name:'Söt tand',img:'img/p-sot.webp',alt:'Tecknad bild: kanelbullar, bärpaj och saft på ett bord vid ett rött staket, tre cyklar med korgar och två cyklister på grusvägen mot havet.',short:'Smaka Holmön: fyra smakstopp på cykel och middag över öppen eld innan färjan hem.',incl:['Båtmuseet med hemrökt sik','Fyra smakstopp runt ön','Picknickkorg med kaffe och kaka','Cykel och vandringskarta','Middag över öppen eld på Loimos','Utökat paket: lägg till bastubad och övernattning – priset beror på boende'],price:580,unit:'person',variants:[['utan','Bara dagen',580],['bastu','Dagen + bastubad',830],['talt','+ bastu och tältplats över natten',980],['rum','+ bastu och rum i lägenheten',1205]],max:16,dates:['2027-06-05','2027-07-03','2027-08-07']},
  {id:'kalas',name:'Kalaset mitt på dan',img:'img/p-kalas.webp',alt:'Tecknad bild: vänner vid ett långbord med pizza framför logen, uteköket med vedugn till höger.',short:'Guidad tur, bastu, pizza och lunchbeat – hemma igen innan kvällen.',incl:['Kaffe och smörgås vid ankomst','Guidad tur om arkitektur, natur och öns historia','Bastubad','Pizza från vedugnen','Lunchbeat med dj'],price:420,unit:'person',variants:[['utan','Utan ölprovning',420],['med','Med öl- eller ginprovning',820]],max:30,dates:['2027-08-21','2027-09-04','2027-09-25']},
  {id:'getaway',name:'Romantisk getaway',img:'img/p-getaway.webp',alt:'Tecknad bild: ett par i en filt på bryggan vid tjärnen, den röda bastun med lysande fönster, eldplatsen, tre kallbad vid staketet och norrsken på himlen.',short:'Lämna mobilen på färjan. Uppvärmd bastu, kallbad, mysigt boende och middag på Novas Hamnkrog.',incl:['Morgonrockar och tofflor','Övernattning','Enskild bastu','Picknickkorg och cyklar','Flaska bubbel','Middag på Novas Hamnkrog'],price:4250,unit:'par',max:1,dates:['2027-09-17','2027-10-15','2027-11-12']}];
 
@@ -98,7 +98,7 @@ const EVENTS = [
 const KEY = 'loimos-bokningar-v1';
 const SEED = [
  {id:'LOI-2046',typ:'aktivitet',vad:'Kajaktur',datum:'2027-08-15',tid:'9–12',antal:4,pris:1800,namn:'Lisa Wiklund',epost:'lisa@exempel.se',tel:'070-232 32 32',medd:'',status:'Bekräftad',skapad:'2026-12-09 10:10'},
- {id:'LOI-2047',typ:'camping',vad:'Lägenheten',datum:'2027-08-12',tid:'3 nätter',antal:5,pris:3600,namn:'Familjen Strand',epost:'strand@exempel.se',tel:'070-343 43 43',medd:'Två barn.',status:'Bekräftad',skapad:'2026-12-09 11:30'},
+ {id:'LOI-2047',typ:'camping',vad:'Hela lägenheten',datum:'2027-08-12',tid:'3 nätter',antal:5,pris:6750,namn:'Familjen Strand',epost:'strand@exempel.se',tel:'070-343 43 43',medd:'Två barn.',status:'Bekräftad',skapad:'2026-12-09 11:30'},
  {id:'LOI-2040',typ:'bastu',vad:'Gemensam bastu',datum:'2027-08-16',tid:'18–20',antal:4,pris:1000,namn:'Karin Holm',epost:'karin@exempel.se',tel:'070-444 12 12',medd:'',status:'Bekräftad',skapad:'2026-12-05 14:20'},
  {id:'LOI-2041',typ:'bastu',vad:'Gemensam bastu',datum:'2027-08-14',tid:'20–22',antal:5,pris:1250,namn:'Petter Ek',epost:'petter@exempel.se',tel:'070-321 54 76',medd:'',status:'Bekräftad',skapad:'2026-12-05 16:02'},
  {id:'LOI-2042',typ:'paket',vad:'Paket: Reset',datum:'2027-08-17',tid:'1 dygn',antal:2,pris:4800,namn:'Elin Sandberg',epost:'elin@exempel.se',tel:'073-121 21 21',medd:'Vegetariskt, tack.',status:'Bekräftad',skapad:'2026-12-06 08:44'},
@@ -126,13 +126,13 @@ const SLOTS = ['16–18','18–20','20–22'];
 function bastuDay(ds){
  const fullDays = ['2027-08-13','2027-08-28'];
  const bs = store.all().filter(b => b.typ==='bastu' && b.datum===ds && b.status!=='Avbokad');
- const pat = [0,4,0,7,2,0,10,0,5];                                   // fasta exempeltal: redan bokade platser
+ const pat = [0,3,0,6,2,0,8,0,4];                                   // fasta exempeltal: redan bokade platser
  return SLOTS.map((tid,i) => {
   if (fullDays.includes(ds)) return {tid, kvar:0};
   const mine = bs.filter(b => b.tid===tid);
   if (mine.some(b => b.vad==='Hela bastun')) return {tid, kvar:0};
   const taken = pat[(parse(ds).getDate() + i*3) % 9] + mine.reduce((a,b)=>a+b.antal,0);
-  return {tid, kvar:Math.max(0, 12-taken)};
+  return {tid, kvar:Math.max(0, 10-taken)};
  });
 }
 
