@@ -57,6 +57,7 @@ body{background:var(--sand)}
 .segb+.segb{border-left:2px solid var(--ink2)}.segb[aria-pressed=true]{background:var(--tall);color:#fff}
 .kpi.today .ferry{display:block;font-size:13px;color:var(--gra);margin-top:4px}
 .wnav{display:flex;align-items:center;gap:14px;margin:4px 0 10px}.wnav h2{font:600 22px Fraunces,serif;margin:0;flex:1;text-align:center}
+.wjump{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;margin:0 0 14px;font-size:15px}.wjump label{font-weight:600}.wjump input{font:inherit;padding:6px 10px;border:1.5px solid var(--ink2);border-radius:10px;background:var(--sand50);min-height:40px}
 .wkey{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--gra);margin:0 0 12px}.wkey span{display:flex;align-items:center;gap:6px}.wkey .k{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--ink2)}
 .wgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 .wday{background:var(--sand50);border:2px solid var(--ink2);border-radius:14px 18px 12px 16px/16px 12px 18px 14px;box-shadow:2px 2px 0 rgba(42,36,32,.75);padding:10px 8px;min-height:240px;display:flex;flex-direction:column;gap:6px}
@@ -147,9 +148,13 @@ function drawWeek(all,ql){
    ${evs.map(e=>`<div class="chip c-event" role="note" aria-label="Event: ${esc(e.t)}, ${esc(e.tid)}, ${esc(e.var)}"><span class="ct">Event · ${esc(e.tid)}</span><b>${esc(e.t)}</b><small>${esc(e.var)}${clash(d,e)?' · <strong class="warn">krockar med bokning</strong>':''}</small></div>`).join('')}${items.length||evs.length?items.map(b=>{const first=b.datum===d,cont=!first;return `<button type="button" class="chip c-${b.typ}${b.status==='Avbokad'?' cx':''}${b.status==='Ny förfrågan'?' req':''}" data-id="${b.id}" aria-current="${sel===b.id}" aria-label="${esc(b.namn)}, ${esc(b.vad)}, ${esc(b.status)}${cont?', fortsätter':''}"><span class="ct">${b.typ==='bastu'?esc(b.tid):cont?'forts.':esc(typTxt[b.typ])}</span><b>${esc(b.namn)}</b><small>${esc(b.vad.replace('Paket: ',''))} · ${b.antal}</small></button>`}).join(''):'<p class="none">Inget bokat</p>'}</div>`;}).join('');
  document.getElementById('live').textContent='Vecka från '+fmt(wk,{day:'numeric',month:'long'});
  document.getElementById('week').innerHTML=`<div class="wnav"><button type="button" class="calnav" id="wPrev" aria-label="Föregående vecka"><span aria-hidden="true">‹</span></button><h2>${esc(fmt(days[0],{day:'numeric',month:'short'}))} – ${esc(fmt(days[6],{day:'numeric',month:'long',year:'numeric'}))}</h2><button type="button" class="calnav" id="wNext" aria-label="Nästa vecka"><span aria-hidden="true">›</span></button></div>
+  <div class="wjump"><label for="wDate">Gå till datum</label><input type="date" id="wDate" value="${wk}"><button type="button" class="link" id="wToday">Nästa dag med gäster</button>${sel?`<button type="button" class="link" id="wSel">Vald bokning</button>`:''}</div>
   <p class="wkey"><span><i class="k c-bastu"></i>Bastu</span><span><i class="k c-paket"></i>Paket</span><span><i class="k c-camping"></i>Boende</span><span><i class="k c-aktivitet"></i>Aktivitet</span><span><i class="k c-event"></i>Event</span><span><i class="k c-forfragan"></i>Förfrågan</span></p><div class="wgrid">${cols}</div>`;
  document.getElementById('wPrev').onclick=()=>{wk=addDays(wk,-7);draw();document.getElementById('wPrev').focus();};
  document.getElementById('wNext').onclick=()=>{wk=addDays(wk,7);draw();document.getElementById('wNext').focus();};
+ document.getElementById('wDate').onchange=e=>{if(e.target.value){wk=monday(e.target.value);draw();document.getElementById('wDate').focus();}};
+ document.getElementById('wToday').onclick=()=>{const n=list().find(b=>b.datum>=today&&b.status!=='Avbokad');wk=monday(n?n.datum:today);draw();document.getElementById('wToday').focus();};
+ const ws=document.getElementById('wSel');if(ws)ws.onclick=()=>{const sb=store.all().find(x=>x.id===sel);if(sb){wk=monday(sb.datum);draw();document.getElementById('wSel')?.focus();}};
 }
 const TPL={
  offert:['Skicka förslag','Förslag för ${vad} på Loimos',`Hej \${fn}!\n\nTack för er förfrågan om \${vad.toLowerCase()} \${period} för ca \${antal} gäster – vad roligt att ni vill vara hos oss på Holmön!\n\nVi har datumen lediga och har satt ihop ett förslag:\n• Hela Loimos med Logen, yogastudion och bastuträdgården\n• \${extra}\n• Pris: [fyll i] kr\n\nSäg till om ni vill ändra något, så justerar vi. Förslaget gäller i 14 dagar.\n\nVarma hälsningar,\nJennie på Loimos`],
@@ -190,17 +195,18 @@ function acts(b){const a=document.getElementById('acts');
  on('yes',()=>{store.update(b.id,{status:'Avbokad'});draw();open(b.id,true);});
  on('undo',()=>{store.update(b.id,{status:b.typ==='forfragan'?'Ny förfrågan':'Bekräftad'});draw();open(b.id,true);});}
 function close(){const id=sel;sel=null;document.getElementById('det').hidden=true;draw();const r=document.querySelector(`.rowA[data-id="${id}"]`);if(r)r.focus();}
-document.getElementById('rows').addEventListener('click',e=>{const r=e.target.closest('.rowA');if(r)open(r.dataset.id,matchMedia('(max-width:1180px)').matches);});
+document.getElementById('rows').addEventListener('click',e=>{const r=e.target.closest('.rowA');if(r){const rb=store.all().find(x=>x.id===r.dataset.id);if(rb)wk=monday(rb.datum);}if(r)open(r.dataset.id,matchMedia('(max-width:1180px)').matches);});
 document.getElementById('week').addEventListener('click',e=>{const r=e.target.closest('.chip');if(r){open(r.dataset.id,matchMedia('(max-width:1180px)').matches);document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-current',c.dataset.id===r.dataset.id));}});
-document.querySelector('.seg[aria-label="Visa som"]').addEventListener('click',e=>{const t=e.target.closest('[data-view]');if(!t)return;view=t.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',x===t));draw();});
+document.querySelector('.seg[aria-label="Visa som"]').addEventListener('click',e=>{const t=e.target.closest('[data-view]');if(!t)return;view=t.dataset.view;if(view==='vecka'&&sel){const sb=store.all().find(x=>x.id===sel);if(sb)wk=monday(sb.datum);}document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',x===t));draw();});
 document.getElementById('tabs').addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;draw();document.querySelector(`[data-tab="${tab}"]`).focus();}});
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value;draw();});
 document.getElementById('reset').onclick=()=>{store.reset();sel=null;document.getElementById('det').hidden=true;draw();};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sel&&matchMedia('(max-width:1180px)').matches)close();});
 draw();
 /* senaste bokningen från hemsidan öppnas direkt (desktop) */
-const all0=store.all();const last=all0[all0.length-1];
-if(last&&matchMedia('(min-width:1181px)').matches)open(last.id,false);
+const all0=store.all();const fromHash=all0.find(b=>'#'+b.id===decodeURIComponent(location.hash));
+const last=fromHash||all0.slice().sort((a,b)=>(a.skapad||'').localeCompare(b.skapad||'')).pop();
+if(last){wk=monday(last.datum);if(fromHash||matchMedia('(min-width:1181px)').matches)open(last.id,false);if(fromHash)draw();}
 }
 </script>
 </body>

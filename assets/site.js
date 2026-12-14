@@ -266,7 +266,8 @@ function mailHTML(b,st,cfg){
   <div class="mbody"><img src="${url('img/logo-mark.webp')}" alt="" width="56" height="56">
    <p>Hej ${esc((b.namn||'').split(' ')[0])}!</p>
    <p>${req?'Tack för er intresseanmälan. Vi läser den noga och återkommer inom 48 timmar med ett förslag och pris.':'Tack för er bokning – vi ser fram emot att ses på Holmön.'}</p>
-   <table>${cfg.review(st).map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}${b.pris?`<tr><th>Att betala på plats</th><td>${kr(b.pris)}</td></tr>`:''}</table>
+   <table>${cfg.review(st).map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}${b.pris?`<tr><th>Att betala på plats</th><td>${kr(b.pris)}</td></tr>`:''}${b.medd?`<tr><th>Ditt meddelande</th><td>”${esc(b.medd)}”</td></tr>`:''}</table>
+   ${b.medd?`<p>Vi har läst ditt meddelande${req?' och tar med det i vårt förslag.':'. Behöver vi stämma av något hör vi av oss innan ni kommer.'}</p>`:''}
    <p>${req?'Ingenting är bokat än.':'Avboka kostnadsfritt fram till 24 timmar innan. Ställs färjan in flyttar vi er bokning utan kostnad.'}</p>
    <p class="sig">Varma hälsningar,<br>Jennie på Loimos</p></div></div>`;
 }
@@ -318,12 +319,12 @@ function Flow(el, cfg){
   return `<div class="done"><div class="ok" aria-hidden="true">✓${[...Array(8)].map((_,i)=>`<i style="--x:${Math.round(Math.cos(i/8*6.28)*60)}px;--y:${Math.round(Math.sin(i/8*6.28)*60-20)}px;animation-delay:${i*40}ms"></i>`).join('')}</div>
    <h2 tabindex="-1">${esc(cfg.doneTitle(st))}</h2>
    <p class="lead" style="margin-top:12px">Vi har skickat en bekräftelse till ${esc(st.epost)}. Nummer: <b>${esc(b.id)}</b></p>
-   <div class="review">${cfg.review(st).map(r => `<div class="r"><div><small>${esc(r[0])}</small>${esc(r[1])}</div></div>`).join('')}</div>
+   <div class="review">${cfg.review(st).concat(st.medd?[['Ditt meddelande', st.medd]]:[]).map(r => `<div class="r"><div><small>${esc(r[0])}</small>${esc(r[1])}</div></div>`).join('')}</div>
    <div class="actions" style="margin-top:20px">${b.status==='Ny förfrågan'?'':`<button type="button" class="btn" id="ics">＋ Lägg till i kalendern</button>`}<button type="button" class="btn ghost" id="mailBtn" aria-expanded="false" aria-controls="mailPv">Visa bekräftelsemejlet</button></div>
    <div class="mailpv" id="mailPv" hidden>${mailHTML(b,st,cfg)}</div>
    ${cfg.doneNext ? `<h3 style="margin-top:32px">Inför besöket</h3><ul>${cfg.doneNext.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
    <div class="route"><h3>Hitta hit</h3><ol><li><b>Färjan</b><span>Gratis från Norrfjärden, ca 45 min</span></li><li><b>500 m längs stranden</b><span>Från hamnen norrut</span></li><li><b>Skogsstigen och bron</b><span>Förbi Gläntan, över bron vid Logen</span></li><li><b>Framme</b><span>Med bil? Parkera vid skogen</span></li></ol><a class="link" href="${url('index.html#plats-1')}">Se vägen på kartan →</a></div>
-   <div class="actions"><a class="btn ghost" href="${url('index.html')}">Till startsidan</a><a class="link" href="${url('admin/index.html')}">Se ${cfg.noun || 'bokningen'} i admin (demo)</a></div></div>`;
+   <div class="actions"><a class="btn ghost" href="${url('index.html')}">Till startsidan</a><a class="link" href="${url('admin/index.html')}#${esc(b.id)}">Se ${cfg.noun || 'bokningen'} i admin (demo)</a></div></div>`;
  }
  function render(){
   const fid = document.activeElement && document.activeElement.id;
