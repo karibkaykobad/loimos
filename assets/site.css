@@ -532,3 +532,26 @@ nav.subnav{z-index:30}
 .ferr p{margin:6px 0 0}
 .ferr .actions{margin-top:14px}
 .ferr:focus{outline:3px solid var(--ink2);outline-offset:3px}
+/* mobilmeny: undersidorna ligger inuti samma kort som en lista, inte som lösa piller */
+@media(max-width:900px){
+ .nav.open #navlist>li.has{background:#FAF6EE;border-radius:18px;overflow:hidden}
+ .nav.open #navlist>li.has:has(>a[aria-current]){background:var(--lind1)}
+ .nav.open #navlist>li.has>a{background:transparent!important;border-radius:0}
+ .nav.open #navlist ul.sub{display:block!important;width:auto!important;margin:0 14px!important;padding:0 0 4px!important;border-top:1.5px solid rgba(42,36,32,.14);list-style:none}
+ .nav.open #navlist ul.sub li{width:100%}
+ .nav.open #navlist ul.sub a{display:flex!important;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 4px 10px 74px!important;border:0!important;border-bottom:1px solid rgba(42,36,32,.1)!important;border-radius:0!important;background:transparent!important;font:600 16px/1.3 "DM Sans",system-ui,sans-serif!important;color:var(--ink)!important;text-decoration:none}
+ .nav.open #navlist ul.sub li:last-child a{border-bottom:0!important}
+ .nav.open #navlist ul.sub a::after{content:"";flex:none;width:8px;height:8px;margin-right:6px;border-top:2px solid var(--gra);border-right:2px solid var(--gra);transform:rotate(45deg)}
+ .nav.open #navlist ul.sub a:active,.nav.open #navlist ul.sub a:hover{background:rgba(42,36,32,.05)!important}
+ .nav.open #navlist ul.sub a[aria-current]{color:var(--tall)!important}
+ .nav.open #navlist ul.sub a[aria-current]::after{border-color:var(--tall)}
+ #menuBtn{color:var(--ink);-webkit-tap-highlight-color:transparent}
+ /* flikraden på undersidorna: ingen sidledsscroll på mobil – flikarna radbryts och är inte klistrade */
+ html:has(.subnav){scroll-padding-top:100px}
+ .subnav{position:static;overflow:visible;flex-wrap:wrap!important;gap:8px;padding:6px max(4vw,16px) 4px;margin-bottom:4px}
+ .subnav::before{display:none}
+ .subnav a{min-height:40px;padding:6px 12px;font-size:14px;white-space:nowrap}
+}
+button{color:inherit}
+
+.subnav{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
