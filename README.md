@@ -2,4 +2,4 @@
 
 Statisk sajt (HTML, CSS, JS). Admin finns på /admin.
 Bokningar sparas i webbläsarens localStorage (exempeldata, ingen databas).
-Live: https://loimos-ten.vercel.app
+Live: https://loimos-holmon.vercel.app/
