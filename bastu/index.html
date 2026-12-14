@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boka bastu – Loimos</title>
+<meta name="description" content="Boka gemensam bastu eller hela bastun i Loimos bastuträdgård på Holmön. Pass på 2 timmar med kallbad, från 250 kr.">
+<meta property="og:title" content="Boka bastu – Loimos">
+<meta property="og:description" content="Boka gemensam bastu eller hela bastun i Loimos bastuträdgård på Holmön. Pass på 2 timmar med kallbad, från 250 kr.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://loimos-ten.vercel.app/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2A2420">
+
+<link rel="preload" href="../assets/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-page="bastu" data-base="../">
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<div id="nav"></div>
+<main id="main">
+<section class="phero"><div class="wrap grid">
+ <div><p class="kick">Bastu · öppnar augusti 2027</p><h1>Vedeldad bastu i bastuträdgården</h1><p class="lead">Bastun eldas med ved och står bland tall, rönn och ljung, med eldplats, tjärn och tre kallbad. Basta tillsammans med andra eller ha hela bastun för er själva.</p><div class="facts"><div><b>2 timmar</b><span>per pass, mellan 16 och 22</span></div><div><b>12 platser</b><span>i den gemensamma bastun</span></div><div><b>8 personer</b><span>max när ni har hela bastun</span></div><div><b>24 timmar</b><span>innan kan ni avboka gratis</span></div></div><a class="here" href="../index.html#plats-13"><i>13</i>Bastun · plats 13 på kartan</a></div>
+ <div class="art rv"><img src="../img/b-bastu.webp" srcset="../img/b-bastu-s.webp 800w, ../img/b-bastu.webp 1400w" sizes="(max-width:700px) 60vw, 45vw" alt="Tecknad bild: två personer i morgonrockar går på en träspång mot tre fyrkantiga kallbad, bredvid den lilla röda bastun med vedförråd, en eldplats i en stenring och tjärnen med brygga."></div>
+</div></section>
+
+<section class="wrap inne rv" aria-labelledby="iH">
+ <div class="im"><img src="../img/b-bastu-inne.webp" srcset="../img/b-bastu-inne-s.webp 800w, ../img/b-bastu-inne.webp 1400w" sizes="(max-width:700px) 60vw, 45vw" alt="Tecknad bild inifrån bastun: lavar i två nivåer, träbalja med skopa, vedeldat aggregat och ett brett fönster ut mot tjärnen och de tre kallbaden i solnedgången." loading="lazy" decoding="async"></div>
+ <div><p class="kick">Inne i bastun</p><h2 id="iH">Värme från veden, utsikt mot tjärnen</h2>
+ <p>Bastun värms av ett vedeldat aggregat och har lavar i två nivåer med plats för tolv. Genom det breda fönstret ser ni tjärnen, kallbaden och kvällshimlen medan ni bastar.</p>
+ <p>Mellan varven svalkar ni er i något av de tre kallbaden, tar ett dopp i tjärnen eller sitter vid elden.</p></div>
+</section>
+<style>.inne{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-top:24px;padding-bottom:72px}.inne .im{border-radius:28px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:3/2}.inne img{width:100%;height:100%;object-fit:cover;display:block}.inne p{color:var(--gra);font-size:18px;margin-top:14px}@media(max-width:860px){}</style>
+
+<section class="flow wrap" id="boka" aria-label="Boka bastu"></section>
+<p class="wrap demo" style="margin-top:-60px;margin-bottom:60px">Priser, tider och regler är exempel i skolprojektet.</p>
+<div id="foot"></div>
+</main>
+<script src="../assets/site.js"></script>
+<script>
+{
+
+const {Flow,fmt,fmtShort,addDays,bastuDay,kr,esc,counter,bindCounter}=L;
+const OPEN='2027-08-14', LAST='2027-12-30';
+const T={gem:{t:'Gemensam bastu',d:'En plats av 12 · 2 timmar',p:250,unit:'/ person'},hel:{t:'Hela bastun',d:'Privat för upp till 8 personer',p:1200,unit:'/ pass'}};
+let q={};try{q=JSON.parse(sessionStorage.getItem('loimos-quick')||'{}');sessionStorage.removeItem('loimos-quick');}catch(e){}
+const ok=(s,st)=>st.typ==='hel'?s.kvar===12:s.kvar>=st.antal;
+const dayFit=(d,st)=>bastuDay(d).filter(s=>ok(s,st));
+const CAL=L.calendar({min:OPEN,max:LAST,start:'datum',month:'cm',what:'dag',busyWord:'fullbokat',
+ busy:(d,st)=>d>=OPEN&&d<=LAST&&dayFit(d,st).length===0,
+ mark:(d,st)=>{const sl=bastuDay(d),fit=dayFit(d,st),pl=sl.reduce((a,s)=>a+s.kvar,0);if(st.typ==='hel')return {cls:fit.length===1?'few':'',label:fit.length+(fit.length>1?' tider lediga':' tid ledig')};return {cls:pl<=8?'few':'',label:pl+' platser kvar'};},
+ key:`<p class="calkey"><span><i class="k free"></i>Ledigt</span><span><i class="k few"></i>Snart fullt</span><span><i class="k busy"></i>Fullbokat</span></p>`});
+Flow(document.getElementById('boka'),{
+ stepLabel:'Välj tid', title:'Boka bastu', intro:'Välj hur ni vill basta, sedan dag och tid. Ni ser priset direkt.',
+ initial:{typ:q.typ||'', datum:q.datum||'', tid:'', antal:q.antal||2, cm:(q.datum&&q.datum>OPEN?q.datum:OPEN).slice(0,7)},
+ choose(el,st,re){
+  const max=st.typ==='hel'?8:12; if(st.antal>max)st.antal=max;
+  el.innerHTML=`<div class="info">ⓘ Bastun öppnar i augusti 2027. Ni kan boka redan nu.</div>
+  <div class="grp"><h3>1. Hur vill ni basta?</h3><div class="opts">${Object.entries(T).map(([k,o])=>`<button type="button" class="opt" id="o-${k}" data-t="${k}" aria-pressed="${st.typ===k}"><b>${o.t}</b><span>${o.d}</span><span class="price">${kr(o.p)} <span class="demo">${o.unit}</span></span></button>`).join('')}</div></div>
+  <div class="grp"><h3>2. Hur många är ni?</h3>${counter('cnt',st.antal,1,max,'Antal personer')}<p class="hint">${st.typ==='hel'?'Max 8 personer i privat bastu.':'Max 12 personer i den gemensamma bastun.'}</p></div>
+  <div class="grp"><h3>3. Välj dag</h3><p class="hint" style="margin-top:-4px">${st.typ==='hel'?'Randiga dagar har ingen ledig tid. En prick betyder att bara en tid är ledig.':st.typ?'Randiga dagar är fullbokade för ert sällskap. En prick betyder att det är få platser kvar.':'Välj först hur ni vill basta, så ser ni vilka dagar som passar.'}</p><div class="calwrap solo">${CAL.html(st)}</div></div>
+  ${st.datum?`<div class="grp"><h3>4. Välj tid – ${fmt(st.datum,{weekday:'long',day:'numeric',month:'long'}).toLowerCase()}</h3><div class="pills" role="group" aria-label="Tider">${bastuDay(st.datum).map(s=>{const a=ok(s,st);const lbl=st.typ==='hel'?(a?'Ledig':'Upptagen'):(s.kvar? (s.kvar===1?'1 plats kvar':s.kvar+' platser kvar'):'Fullbokat');const few=a&&st.typ!=='hel'&&s.kvar<=3;return `<button type="button" class="pill${few?' few':''}" id="t-${s.tid}" data-tid="${s.tid}" aria-pressed="${st.tid===s.tid}"${a?'':' disabled'}>${s.tid}<small>${lbl}</small></button>`}).join('')}</div></div>`:''}`;
+  el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{st.typ=b.dataset.t;const s=st.datum&&bastuDay(st.datum).find(x=>x.tid===st.tid);if(s&&!ok(s,st))st.tid='';re();});
+  CAL.bind(el,st,()=>{st.tid='';re();});
+  el.querySelectorAll('[data-tid]').forEach(b=>b.onclick=()=>{st.tid=b.dataset.tid;re();});
+  bindCounter(el,'cnt',()=>st.antal,v=>{st.antal=v;const s=st.datum&&bastuDay(st.datum).find(x=>x.tid===st.tid);if(s&&!ok(s,st))st.tid='';},1,max,re);
+ },
+ recheck(st){ const s=bastuDay(st.datum).find(x=>x.tid===st.tid); return s&&ok(s,st)?'':'Kl. '+st.tid+' '+fmt(st.datum,{weekday:'long',day:'numeric',month:'long'}).toLowerCase()+' är inte längre ledig.'; },
+ validate(st){ if(!st.typ) return {_:'Välj gemensam bastu eller hela bastun.'}; if(!st.datum) return {_:'Välj en dag.'}; if(!st.tid) return {_:'Välj en tid för att fortsätta.'}; return {}; },
+ summary:st=>[st.typ&&[T[st.typ].t,T[st.typ].d], st.datum&&[fmt(st.datum,{weekday:'long',day:'numeric',month:'long',year:'numeric'}), st.tid?'kl. '+st.tid:'Välj tid'], st.typ&&[st.antal+' personer']],
+ total:st=>st.typ?(st.typ==='hel'?1200:250*st.antal):null,
+ sumNote:'Avbokning kostnadsfritt fram till 24 h innan.',
+ review:st=>[['Bastu',T[st.typ].t,0],['Datum och tid',fmt(st.datum)+', kl. '+st.tid,0],['Antal',st.antal+' personer',0]],
+ info:'Avboka kostnadsfritt fram till 24 timmar innan. Om färjan ställs in flyttar vi er tid utan kostnad.',
+ toBooking:st=>({typ:'bastu',vad:T[st.typ].t,datum:st.datum,tid:st.tid,antal:st.antal,pris:st.typ==='hel'?1200:250*st.antal}),
+ doneTitle:st=>`Tack ${st.namn.split(' ')[0]} – bastun är bokad!`,
+ doneNext:['Ta färjan från Norrfjärden – den är gratis och tar ca 45 minuter.','Ta med badkläder och handduk.','Bastun är varm när ni kommer.']
+});
+
+}
+</script>
+</body>
+</html>

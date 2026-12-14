@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aktiviteter – Loimos</title>
+<meta name="description" content="Hyr cyklar med picknickkorg, SUP och kajak, eller boka boule och beachvolleyboll på Loimos, Holmön.">
+<meta property="og:title" content="Aktiviteter – Loimos">
+<meta property="og:description" content="Cyklar, SUP, kajak, boule och beachvolleyboll på Holmön.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://loimos-ten.vercel.app/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2A2420">
+
+<link rel="preload" href="../assets/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body data-page="aktiviteter" data-base="../">
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<div id="nav"></div>
+<main id="main">
+<section class="phero"><div class="wrap grid">
+ <div><p class="crumb"><a href="../upplevelser/index.html">Upplevelser</a> › Aktiviteter</p><h1>Cykla, paddla och spela vid havet</h1><p class="lead">Hyr cykel med picknickkorg, ge dig ut med SUP eller kajak, eller samla gänget till boule och beachvolleyboll. Välj dag och hur många ni är.</p>
+  <div class="facts"><div><b>5 aktiviteter</b><span>från 100 kr</span></div><div><b>Hela dagen</b><span>eller förmiddag/eftermiddag</span></div><div><b>Väst</b><span>flytväst ingår vid SUP och kajak</span></div><div><b>Utan bil</b><span>allt finns på gården</span></div></div>
+  <a class="here" href="../index.html#plats-16"><i>16</i>SUP & badstigen · plats 16 på kartan</a></div>
+ <div class="art rv"><img src="../img/p-sot.webp" srcset="../img/p-sot-s.webp 800w, ../img/p-sot.webp 1400w" sizes="(max-width:900px) 66vw, 55vw" alt="Tecknad bild: tre cyklar med korgar vid ett rött staket, fika på ett bord och två cyklister på grusvägen mot havet." fetchpriority="high"></div>
+</div></section>
+<section class="flow wrap" id="boka" data-alias="cykel sup kajak boule volley" aria-label="Boka aktivitet"></section>
+</main>
+<div id="foot"></div>
+<script src="../assets/site.js"></script>
+<script>
+{
+const {Flow,fmt,kr,counter,bindCounter,esc}=L;
+const A={cykel:['Cykel med picknickkorg','Cykla runt ön, korg med fika ingår',250,'/ person'],sup:['SUP','Bräda, paddel och flytväst',300,'/ person'],kajak:['Kajaktur','Guidad tur längs kusten, 2 h',450,'/ person'],boule:['Boule','Klot och bana för ett lag',100,'/ lag'],volley:['Beachvolleyboll','Plan och boll på sanden',200,'/ plan']};
+const PASS=[['fm','Förmiddag','9–12'],['em','Eftermiddag','13–17'],['dag','Hela dagen','9–17']];
+const BUSY=new Set(['2027-07-03','2027-07-10','2027-07-17']);
+const CAL=L.calendar({busy:BUSY,min:'2027-06-01',max:'2027-08-31',start:'datum',len:'one',month:'cm',what:'dag'});
+const unit=st=>['boule','volley'].includes(st.akt);
+const price=st=>!st.akt?null:A[st.akt][2]*(unit(st)?1:st.antal)*(st.pass==='dag'&&!unit(st)?1.6:1);
+const AF=Flow(document.getElementById('boka'),{
+ takenWord:'pass', takenNew:'en ny dag eller tid', takenTitle:'Passet hann bli fullbokat', takenAction:'Välj en annan dag eller tid',
+ stepLabel:'Välj aktivitet', title:'Boka aktivitet', intro:'Välj aktivitet, dag och hur många ni är. Priset syns direkt.',
+ initial:{akt:location.hash.slice(1) in A?location.hash.slice(1):'',cm:'2027-06',datum:'',one:1,pass:'fm',antal:2},
+ choose(el,st,re,errs){
+  el.innerHTML=`<div class="grp"><h3>1. Vad vill ni göra?</h3><div class="opts" role="radiogroup" aria-label="Aktivitet">${Object.entries(A).map(([k,a])=>`<button type="button" class="opt" role="radio" data-a="${k}" aria-checked="${st.akt===k}"><b>${a[0]}</b><span>${a[1]}</span><span class="price">${kr(a[2])} <span class="demo">${a[3]}</span></span></button>`).join('')}</div><p class="err" id="e-akt">${esc((errs&&errs.akt)||'')}</p></div>
+  <div class="grp"><h3>2. Vilken dag?</h3><p class="hint" style="margin-top:-4px">Säsongen är juni–augusti 2027. Randiga dagar är fullbokade.</p>
+   <div class="calwrap">${CAL.html(st)}
+    <div class="calside"><div class="field"><span style="font-weight:500">Tid</span><div class="pills" role="radiogroup" aria-label="Tid">${PASS.map(([k,t,h])=>`<button type="button" class="pill" role="radio" data-p="${k}" aria-checked="${st.pass===k}">${t}<small>${h}</small></button>`).join('')}</div></div>
+     <div class="field"><span style="font-weight:500">${unit(st)?'Antal spelare':'Antal personer'}</span>${counter('pp',st.antal,1,12,'Antal personer')}</div>
+     <p class="err" id="e-datum">${esc((errs&&errs.datum)||'')}</p></div></div></div>`;
+  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{st.akt=b.dataset.a;re();});
+  el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{st.pass=b.dataset.p;re();});
+  CAL.bind(el,st,re);bindCounter(el,'pp',()=>st.antal,v=>st.antal=v,1,12,re);
+ },
+ validate:st=>!st.akt?{akt:'Välj en aktivitet.',_:'Välj en aktivitet.'}:!st.datum?{datum:'Välj en dag i kalendern.',_:'Välj en dag.'}:{},
+ summary:st=>[st.akt&&[A[st.akt][0],A[st.akt][1]],st.datum&&[fmt(st.datum,{weekday:'long',day:'numeric',month:'long'}),PASS.find(p=>p[0]===st.pass)[1]+', kl. '+PASS.find(p=>p[0]===st.pass)[2]],[st.antal+' personer']],
+ total:price,
+ review:st=>[['Aktivitet',A[st.akt][0],0],['Dag och tid',fmt(st.datum)+', '+PASS.find(p=>p[0]===st.pass)[1].toLowerCase()+' kl. '+PASS.find(p=>p[0]===st.pass)[2],0],['Antal',st.antal+' personer',0]],
+ info:'Ni hämtar utrustningen vid Logen. Vid storm eller åska flyttar vi er tid utan kostnad.',
+ toBooking:st=>({typ:'aktivitet',vad:A[st.akt][0],datum:st.datum,tid:PASS.find(p=>p[0]===st.pass)[2],antal:st.antal,pris:Math.round(price(st))}),
+ doneTitle:st=>`Tack ${st.namn.split(' ')[0]} – ${A[st.akt][0].toLowerCase()} är bokad!`,
+ doneNext:['Hämta utrustningen vid Logen.','Ta med kläder efter väder – och badkläder.']
+});
+}
+</script>
+</body>
+</html>

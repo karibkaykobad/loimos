@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin – Loimos</title>
+<meta name="description" content="Adminvy för bokningar på Loimos (demo).">
+<meta name="robots" content="noindex">
+
+<link rel="preload" href="../assets/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* Admin: samma färger, typsnitt och knappar som hemsidan – men lugnare, utan illustrationer. */
+body{background:var(--sand)}
+.adm{display:grid;grid-template-columns:240px minmax(0,1fr) 400px;min-height:100vh}
+.side{background:var(--ink);color:#fff;padding:28px 20px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.side .logo{color:#fff;margin-bottom:20px}.side .logo .ls{color:#bdb6aa}
+.side a.it{display:block;padding:11px 14px;border-radius:12px;color:#fff;text-decoration:none;font-weight:500}
+.side a.it[aria-current=page]{background:var(--tall)}.side a.it:hover{background:#3d3530}
+.side .foot2{margin-top:auto;font-size:13px;color:#bdb6aa}
+.mainA{padding:36px clamp(16px,3vw,40px) 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top h1{font-size:clamp(32px,3.4vw,44px)}
+.search{display:flex;align-items:center;gap:8px;background:var(--sand50);border:1.5px solid var(--gra3);border-radius:999px;padding:0 16px;min-height:48px;width:min(320px,100%)}
+.search input{border:0;background:transparent;font:16px "DM Sans",sans-serif;width:100%;min-height:44px;color:var(--ink)}
+.search input:focus{outline:none}.search:focus-within{outline:3px solid var(--ljung);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
+.kpi{background:var(--sand50);border-radius:18px;padding:16px 20px}
+.kpi small{display:block;color:var(--gra);font-size:14px}.kpi b{font:600 34px Fraunces,serif;color:var(--ink)}.kpi span{display:block;font-size:14px;color:var(--gra)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--gra3);background:transparent;font:500 15px "DM Sans",sans-serif;color:var(--ink);cursor:pointer}
+.tab[aria-pressed=true]{background:var(--tall);border-color:var(--tall);color:#fff}
+.grpA{margin-top:18px}.grpA h2{font:600 15px "DM Sans",sans-serif;color:var(--gra);margin:0 0 8px}
+.rowA{width:100%;display:grid;grid-template-columns:110px minmax(0,1fr) auto 20px;gap:16px;align-items:center;text-align:left;padding:14px 16px;margin-bottom:6px;border-radius:14px;border:2px solid transparent;background:var(--sand50);font:inherit;color:inherit;cursor:pointer}
+.rowA:hover{border-color:var(--gra3)}
+.rowA[aria-current=true]{background:var(--lind1);border-color:var(--tall)}
+.rowA .t{font-weight:600;font-size:15px}.rowA b{display:block;font-size:16px}.rowA small{color:var(--gra);font-size:14px}
+.rowA.cx b,.rowA.cx .t{text-decoration:line-through;color:var(--gra)}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.b-ok{background:var(--lind1);color:var(--tall)}.b-new{background:var(--ljung1);color:var(--ljung)}.b-cx{background:var(--sand2);color:#4F4A43}.b-done{background:#e2ecef;color:var(--hav)}
+.empty{background:var(--sand50);border-radius:14px;padding:24px;color:var(--gra)}
+.det{background:var(--sand50);border-left:1px solid var(--sand2);padding:36px 28px;position:sticky;top:0;height:100vh;overflow:auto}
+.det h2{font-size:30px;margin:6px 0 10px}
+.det dl{margin:20px 0 0}.det dt{font-size:14px;color:var(--gra);margin-top:14px}.det dd{margin:2px 0 0;font-size:16px}
+.det .acts{display:flex;flex-direction:column;gap:10px;align-items:flex-start;margin-top:28px}
+.confirmBox{background:var(--ljung1);border-radius:14px;padding:14px 16px;margin-top:8px}
+.closeD{display:none}
+.mbar{display:none}
+.newb{animation:pulse 1.6s ease-out 2}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(155,61,108,.45)}100%{box-shadow:0 0 0 14px rgba(155,61,108,0)}}
+@media(max-width:1180px){.adm{grid-template-columns:200px minmax(0,1fr)}.det{position:fixed;right:0;top:0;width:min(420px,100%);z-index:30;box-shadow:-20px 0 40px rgba(0,0,0,.15)}.det[hidden]{display:none}.closeD{display:inline-flex}}
+@media(max-width:760px){.adm{grid-template-columns:1fr}.side{display:none}.mbar{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--ink)}.mbar .logo{color:#fff}.mbar a{color:#fff}.kpis{grid-template-columns:1fr 1fr}.rowA{grid-template-columns:1fr auto;gap:2px 12px}.rowA .t{grid-column:1;grid-row:1;font-size:14px;color:var(--gra)}.rowA>span:nth-child(2){grid-column:1;grid-row:2}.rowA .badge{grid-column:2;grid-row:1/span 2}.rowA>span:last-child{display:none}.kpi:last-child{grid-column:1/-1}.det{width:100%;padding:20px 18px}}
+
+.viewbar{display:flex;justify-content:flex-end;margin:-8px 0 12px}
+.seg{display:inline-flex;gap:0;border:2px solid var(--ink2);border-radius:14px 18px 12px 16px/16px 12px 18px 14px;overflow:hidden;box-shadow:2px 2px 0 rgba(42,36,32,.8)}
+.segb{min-height:44px;padding:8px 18px;border:0;background:var(--sand50);font:600 15px "DM Sans",sans-serif;color:var(--ink);cursor:pointer}
+.segb+.segb{border-left:2px solid var(--ink2)}.segb[aria-pressed=true]{background:var(--tall);color:#fff}
+.kpi.today .ferry{display:block;font-size:13px;color:var(--gra);margin-top:4px}
+.wnav{display:flex;align-items:center;gap:14px;margin:4px 0 10px}.wnav h2{font:600 22px Fraunces,serif;margin:0;flex:1;text-align:center}
+.wkey{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--gra);margin:0 0 12px}.wkey span{display:flex;align-items:center;gap:6px}.wkey .k{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--ink2)}
+.wgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.wday{background:var(--sand50);border:2px solid var(--ink2);border-radius:14px 18px 12px 16px/16px 12px 18px 14px;box-shadow:2px 2px 0 rgba(42,36,32,.75);padding:10px 8px;min-height:240px;display:flex;flex-direction:column;gap:6px}
+.wday.now{outline:3px solid var(--ljung);outline-offset:2px}
+.wh b{display:block;text-transform:capitalize;font-size:15px}.wh span{font-size:13px;color:var(--gra)}.wh small{font-size:12px;color:var(--gra)}
+.load{height:6px;border-radius:4px;background:var(--sand2);margin:6px 0 2px;overflow:hidden}.load i{display:block;height:100%;background:var(--ljung)}
+.chip{text-align:left;overflow-wrap:anywhere;hyphens:auto;border:1.5px solid var(--ink2);border-radius:10px;padding:6px 8px;cursor:pointer;font:inherit;color:var(--ink);display:flex;flex-direction:column;gap:1px;min-height:44px}
+.chip .ct{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--gra)}.chip b{font-size:13px;line-height:1.25}.chip small{font-size:12px;color:var(--gra);line-height:1.25}
+.c-bastu{background:#F3D9E4}.c-aktivitet{background:#FBE7C6}.c-event{background:var(--hav);color:#fff;cursor:default}.c-event .ct,.c-event small{color:#d8e6ea}.c-event .warn{color:#FFD1C2}.k.c-aktivitet{background:#FBE7C6}.k.c-event{background:var(--hav)}.c-paket{background:var(--lind)}.c-camping{background:#D6E6DF}.c-forfragan{background:#fff;border-style:dashed}
+.k.c-bastu{background:#F3D9E4}.c-aktivitet{background:#FBE7C6}.c-event{background:var(--hav);color:#fff;cursor:default}.c-event .ct,.c-event small{color:#d8e6ea}.c-event .warn{color:#FFD1C2}.k.c-aktivitet{background:#FBE7C6}.k.c-event{background:var(--hav)}.k.c-paket{background:var(--lind)}.k.c-camping{background:#D6E6DF}.k.c-forfragan{background:#fff;border-style:dashed}
+.chip.cx{opacity:.5;text-decoration:line-through}.chip[aria-current=true]{box-shadow:3px 3px 0 var(--ljung)}
+.wday .none{font-size:13px;color:var(--gra);margin:6px 0 0}
+.tplbox{background:var(--lind1);border:2px solid var(--ink2);border-radius:var(--handc,18px);padding:14px 16px;margin-bottom:14px;width:100%}
+.tplbox h3{margin:0 0 10px;font-size:18px}.tplbox .seg{display:flex;flex-wrap:wrap;gap:8px;border:0;box-shadow:none;overflow:visible;border-radius:0}.tplbox .segb{padding:8px 14px;font-size:14px;border:2px solid var(--ink2)!important;border-radius:12px 15px 11px 14px/14px 11px 15px 12px;box-shadow:2px 2px 0 rgba(42,36,32,.8)}
+.tplbox textarea,.tplbox input{width:100%;font:15px/1.5 "DM Sans",sans-serif}
+@media(max-width:1180px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.wday{min-height:0}}
+@media(max-width:520px){.wgrid{grid-template-columns:1fr;gap:6px}.wday.empty{flex-direction:row;align-items:center;gap:10px;padding:8px 12px;box-shadow:none;border-width:1.5px}.wday.empty .wh{display:flex;gap:8px;align-items:baseline}.wday.empty .load,.wday.empty .wh small{display:none}.wday.empty .none{margin:0 0 0 auto}.viewbar{justify-content:flex-start;margin:0 0 12px}}
+</style>
+</head>
+<body data-page="admin" data-base="../">
+<a class="skip" href="#lista">Hoppa till bokningarna</a>
+<header class="mbar"><span class="logo"><img class="mark" src="../img/logo-mark.webp" alt="" width="44" height="44"><span class="ln">Loimos admin</span></span><a href="../index.html">Till hemsidan ↗</a></header>
+<div class="adm">
+ <nav class="side" aria-label="Admin">
+  <span class="logo"><img class="mark" src="../img/logo-mark.webp" alt="" width="44" height="44"><span class="lw"><span class="ln">Loimos</span><span class="ls">Admin</span></span></span>
+  <a class="it" href="#" aria-current="page">Bokningar</a>
+  <a class="it" href="../event/index.html">Event</a>
+  <a class="it" href="../index.html">Visa hemsidan ↗</a>
+  <div class="foot2">Demo – exempeldata sparas i din webbläsare.<br><button class="link" id="reset" style="color:#e9e2d3;font-size:13px;min-height:32px;padding:0">Återställ exempeldata</button></div>
+ </nav>
+ <main class="mainA" id="lista">
+  <div class="top"><h1>Bokningar</h1><label class="search"><span aria-hidden="true">⌕</span><span class="vh">Sök</span><input id="q" type="search" placeholder="Sök namn eller bokningsnummer"></label></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="viewbar"><div class="seg" role="group" aria-label="Visa som"><button type="button" class="segb" data-view="lista" aria-pressed="true">Lista</button><button type="button" class="segb" data-view="vecka" aria-pressed="false">Vecka</button></div></div>
+  <div class="tabs" role="group" aria-label="Filtrera" id="tabs"></div>
+  <p class="vh" aria-live="polite" id="live"></p>
+  <div id="rows"></div>
+  <div id="week" hidden></div>
+ </main>
+ <aside class="det" id="det" aria-label="Öppen bokning" hidden></aside>
+</div>
+<script src="../assets/site.js"></script>
+<script>
+{
+const {store,esc,fmt,kr,today}=L;
+const TABS=[['alla','Alla'],['bastu','Bastu'],['paket','Paket'],['camping','Boende'],['aktivitet','Aktiviteter'],['forfragan','Förfrågningar']];
+let tab='alla',q='',sel=null,confirmCx=false,view='lista',wk=null,tpl=null;
+const {addDays,parse,iso}=L;
+const span=b=>{const n=parseInt(b.tid)||1;return b.typ==='camping'?n:(b.typ==='forfragan'&&/dag/.test(b.tid)?n:1);};
+const monday=d=>{const x=parse(d);const k=(x.getDay()+6)%7;return addDays(d,-k);};
+const FERRY=['07:15','10:30','15:20','18:40'];
+const badge=s=>{const m={'Bekräftad':['b-ok','✓'],'Ny förfrågan':['b-new','●'],'Avbokad':['b-cx','✕'],'Besvarad':['b-done','✓']}[s]||['b-ok',''];return `<span class="badge ${m[0]}"><span aria-hidden="true">${m[1]}</span>${esc(s)}</span>`;};
+const typTxt={bastu:'Bastu',paket:'Paket',camping:'Boende',aktivitet:'Aktivitet',forfragan:'Förfrågan',event:'Event'};
+function list(){return store.all().slice().sort((a,b)=>(a.datum+a.tid).localeCompare(b.datum+b.tid));}
+function draw(){
+ const all=list();
+ const up=all.filter(b=>b.status!=='Avbokad');
+ const nya=all.filter(b=>b.status==='Ny förfrågan').length;
+ const next=up.find(b=>b.datum>=today&&b.typ!=='forfragan');
+ document.getElementById('kpis').innerHTML=`<div class="kpi"><small>Kommande bokningar</small><b>${up.filter(b=>b.typ!=='forfragan').length}</b></div><div class="kpi"><small>Nya förfrågningar</small><b style="color:${nya?'var(--ljung)':'inherit'}">${nya}</b></div>${dayCard(up,next)}`;
+ document.getElementById('tabs').innerHTML=TABS.map(([k,t])=>`<button class="tab" data-tab="${k}" aria-pressed="${tab===k}">${t} (${k==='alla'?all.length:all.filter(b=>b.typ===k).length})</button>`).join('');
+ const ql=q.trim().toLowerCase();
+ document.getElementById('rows').hidden=view!=='lista';document.getElementById('week').hidden=view!=='vecka';document.getElementById('tabs').hidden=false;
+ if(view==='vecka'){drawWeek(all,ql);return;}
+ const rows=all.filter(b=>(tab==='alla'||b.typ===tab)&&(!ql||(b.namn+' '+b.id+' '+b.vad).toLowerCase().includes(ql)));
+ document.getElementById('live').textContent=rows.length+' bokningar visas';
+ if(!rows.length){document.getElementById('rows').innerHTML=`<p class="empty">Inga bokningar matchar${ql?' ”'+esc(q)+'”':''}.</p>`;return;}
+ const groups={};rows.forEach(b=>{(groups[b.datum]=groups[b.datum]||[]).push(b);});
+ document.getElementById('rows').innerHTML=Object.entries(groups).map(([d,bs])=>`<section class="grpA"><h2>${esc(fmt(d))}${d===today?' · idag':''}</h2>${bs.map(b=>`<button class="rowA${b.status==='Avbokad'?' cx':''}${b._new?' newb':''}" data-id="${b.id}" aria-current="${sel===b.id}"><span class="t">${esc(b.tid)}</span><span><b>${esc(b.namn)}</b><small>${esc(b.vad)} · ${b.antal} ${b.typ==='forfragan'?'gäster':'pers'}</small></span>${badge(b.status)}<span aria-hidden="true">›</span></button>`).join('')}</section>`).join('');
+}
+function dayCard(up,next){if(!next)return `<div class="kpi"><small>Nästa dag med gäster</small><b>–</b></div>`;
+ const d=next.datum;const on=up.filter(b=>b.typ!=='forfragan'&&Array.from({length:span(b)},(_,i)=>addDays(b.datum,i)).includes(d));
+ const pass=on.filter(b=>b.typ==='bastu').length,g=on.reduce((s,b)=>s+b.antal,0);
+ return `<div class="kpi today"><small>${d===today?'Idag':'Nästa dag med gäster'}</small><b style="font-size:22px">${esc(fmt(d,{weekday:'short',day:'numeric',month:'short'}))}</b><span>${pass} bastupass · ${g} gäster</span><span class="ferry">Färjor: ${FERRY.join(' · ')}</span></div>`;}
+const clash=(d,e)=>{const pl=String(e.var);const all=store.all().filter(b=>b.status!=='Avbokad'&&b.datum===d);return (/Bastu/.test(pl)&&all.some(b=>b.typ==='bastu'&&b.vad==='Hela bastun'))||all.some(b=>b.typ==='forfragan'&&/Hela Loimos/.test(b.vad));};
+function drawWeek(all,ql){
+ if(!wk){const n=all.find(b=>b.datum>=today&&b.status!=='Avbokad');wk=monday(n?n.datum:today);}
+ const days=[...Array(7)].map((_,i)=>addDays(wk,i));
+ const vis=all.filter(b=>(tab==='alla'||b.typ===tab)&&(!ql||(b.namn+' '+b.id+' '+b.vad).toLowerCase().includes(ql)));
+ const EV=(tab==='alla'||tab==='event')?L.EVENTS:[];
+ const cols=days.map(d=>{
+  const evs=EV.filter(e=>e.d===d);
+  const items=vis.filter(b=>Array.from({length:span(b)},(_,i)=>addDays(b.datum,i)).includes(d)).sort((x,y)=>String(x.tid).localeCompare(String(y.tid)));
+  const load=items.filter(b=>b.typ==='bastu'&&b.status!=='Avbokad').reduce((s,b)=>s+(b.vad==='Hela bastun'?12:b.antal),0);
+  const pct=Math.min(100,Math.round(load/36*100));
+  return `<div class="wday${d===today?' now':''}${items.length||evs.length?'':' empty'}"><div class="wh"><b>${esc(fmt(d,{weekday:'short'}))}</b><span>${esc(fmt(d,{day:'numeric',month:'short'}))}</span>
+   <div class="load" role="img" aria-label="Bastun ${pct} procent bokad"><i style="width:${pct}%"></i></div><small>Bastu ${pct}%</small></div>
+   ${evs.map(e=>`<div class="chip c-event" role="note" aria-label="Event: ${esc(e.t)}, ${esc(e.tid)}, ${esc(e.var)}"><span class="ct">Event · ${esc(e.tid)}</span><b>${esc(e.t)}</b><small>${esc(e.var)}${clash(d,e)?' · <strong class="warn">krockar med bokning</strong>':''}</small></div>`).join('')}${items.length||evs.length?items.map(b=>{const first=b.datum===d,cont=!first;return `<button type="button" class="chip c-${b.typ}${b.status==='Avbokad'?' cx':''}${b.status==='Ny förfrågan'?' req':''}" data-id="${b.id}" aria-current="${sel===b.id}" aria-label="${esc(b.namn)}, ${esc(b.vad)}, ${esc(b.status)}${cont?', fortsätter':''}"><span class="ct">${b.typ==='bastu'?esc(b.tid):cont?'forts.':esc(typTxt[b.typ])}</span><b>${esc(b.namn)}</b><small>${esc(b.vad.replace('Paket: ',''))} · ${b.antal}</small></button>`}).join(''):'<p class="none">Inget bokat</p>'}</div>`;}).join('');
+ document.getElementById('live').textContent='Vecka från '+fmt(wk,{day:'numeric',month:'long'});
+ document.getElementById('week').innerHTML=`<div class="wnav"><button type="button" class="calnav" id="wPrev" aria-label="Föregående vecka"><span aria-hidden="true">‹</span></button><h2>${esc(fmt(days[0],{day:'numeric',month:'short'}))} – ${esc(fmt(days[6],{day:'numeric',month:'long',year:'numeric'}))}</h2><button type="button" class="calnav" id="wNext" aria-label="Nästa vecka"><span aria-hidden="true">›</span></button></div>
+  <p class="wkey"><span><i class="k c-bastu"></i>Bastu</span><span><i class="k c-paket"></i>Paket</span><span><i class="k c-camping"></i>Boende</span><span><i class="k c-aktivitet"></i>Aktivitet</span><span><i class="k c-event"></i>Event</span><span><i class="k c-forfragan"></i>Förfrågan</span></p><div class="wgrid">${cols}</div>`;
+ document.getElementById('wPrev').onclick=()=>{wk=addDays(wk,-7);draw();document.getElementById('wPrev').focus();};
+ document.getElementById('wNext').onclick=()=>{wk=addDays(wk,7);draw();document.getElementById('wNext').focus();};
+}
+const TPL={
+ offert:['Skicka förslag','Förslag för ${vad} på Loimos',`Hej \${fn}!\n\nTack för er förfrågan om \${vad.toLowerCase()} \${period} för ca \${antal} gäster – vad roligt att ni vill vara hos oss på Holmön!\n\nVi har datumen lediga och har satt ihop ett förslag:\n• Hela Loimos med Logen, yogastudion och bastuträdgården\n• \${extra}\n• Pris: [fyll i] kr\n\nSäg till om ni vill ändra något, så justerar vi. Förslaget gäller i 14 dagar.\n\nVarma hälsningar,\nJennie på Loimos`],
+ annat:['Föreslå annat datum','Om ert datum på Loimos',`Hej \${fn}!\n\nTack för er förfrågan om \${vad.toLowerCase()}. Tyvärr är \${period} redan bokat, men vi skulle gärna ta emot er en annan helg.\n\nLediga alternativ just nu:\n• [datum 1]\n• [datum 2]\n\nPassar något av dem?\n\nVarma hälsningar,\nJennie på Loimos`],
+ nej:['Tacka nej','Er förfrågan på Loimos',`Hej \${fn}!\n\nTack för att ni tänkte på Loimos. Tyvärr kan vi inte ta emot \${vad.toLowerCase()} den här gången.\n\nVi hoppas att ni hittar en fin plats – och välkomna till bastun en annan gång!\n\nVarma hälsningar,\nJennie på Loimos`]};
+function fillTpl(k,b){const n=parseInt(b.tid)||1;const period=fmt(b.datum,{day:'numeric',month:'long'})+(n>1?' – '+fmt(addDays(b.datum,n-1),{day:'numeric',month:'long'}):'');
+ const extra=b.extra?Object.entries(b.extra).map(([x,y])=>x+': '+y).join('\n• '):'Bastu och middag';
+ const v={fn:b.namn.split(' ')[0],vad:b.vad.replace('Hela Loimos – ',''),period,antal:b.antal,extra};
+ const r=t=>t.replace(/\$\{(\w+)(\.toLowerCase\(\))?\}/g,(m,x,lc)=>lc?String(v[x]).toLowerCase():v[x]);
+ return {sub:r(TPL[k][1]),body:r(TPL[k][2])};}
+function open(id,focus){if(sel!==id)tpl=null;sel=id;confirmCx=false;const b=store.all().find(x=>x.id===id);const det=document.getElementById('det');if(!b){det.hidden=true;return;}
+ det.hidden=false;
+ det.innerHTML=`<button class="link closeD" id="closeD" style="margin-bottom:12px">‹ Alla bokningar</button><span class="demo" style="display:block">${esc(b.id)} · ${typTxt[b.typ]||''}</span>
+ <h2 id="detH" tabindex="-1">${esc(b.namn)}</h2>${badge(b.status)}
+ <dl><dt>Vad</dt><dd>${esc(b.vad)}</dd><dt>När</dt><dd>${esc(fmt(b.datum))}, ${esc(b.tid)}</dd><dt>Antal</dt><dd>${b.antal} ${b.typ==='forfragan'?'gäster':'personer'}</dd>
+ ${b.pris!=null?`<dt>Pris</dt><dd>${kr(b.pris)} – betalas på plats</dd>`:''}
+ ${b.extra?Object.entries(b.extra).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join(''):''}
+ <dt>E-post</dt><dd>${esc(b.epost)}</dd><dt>Telefon</dt><dd>${esc(b.tel)}</dd>
+ ${b.medd?`<dt>Meddelande</dt><dd>${esc(b.medd)}</dd>`:''}<dt>Bokad</dt><dd>${esc(b.skapad)}</dd></dl>
+ <div class="acts" id="acts"></div>`;
+ acts(b);
+ document.querySelectorAll('.rowA').forEach(r=>r.setAttribute('aria-current',r.dataset.id===id));
+ document.getElementById('closeD').onclick=close;
+ if(focus)document.getElementById('detH').focus();}
+function acts(b){const a=document.getElementById('acts');
+ const tplBox=b.typ==='forfragan'&&b.status!=='Avbokad'?`<div class="tplbox"><h3>Svara med mall</h3><div class="seg" role="group" aria-label="Välj mall">${Object.entries(TPL).map(([k,t])=>`<button type="button" class="segb" data-tpl="${k}" aria-pressed="${tpl===k}">${t[0]}</button>`).join('')}</div>
+  ${tpl?(()=>{const f=fillTpl(tpl,b);return `<label class="field" style="margin-top:12px"><span style="font-weight:500">Ämne</span><input id="tSub" value="${esc(f.sub)}"></label><label class="field"><span style="font-weight:500">Meddelande</span><textarea id="tBody" rows="12">${esc(f.body)}</textarea></label><p class="hint">Ändra texten fritt innan du skickar. [Hakparenteser] fyller du i själv.</p><div class="actions" style="margin-top:8px"><button type="button" class="btn" id="tSend">Öppna i mejlprogrammet</button><button type="button" class="link" id="tCopy">Kopiera text</button></div><p class="vh" aria-live="polite" id="tLive"></p>`})():''}</div>`:'';
+ a.innerHTML=tplBox+(b.status==='Ny förfrågan'?`<button class="btn" id="svar">Markera som besvarad</button>`:'')+
+  `<a class="btn ghost" href="mailto:${esc(b.epost)}?subject=${encodeURIComponent('Din bokning '+b.id+' på Loimos')}">Mejla ${esc(b.namn.split(' ')[0])}</a><a class="link" href="tel:${esc(b.tel.replace(/[^\d+]/g,''))}">Ring ${esc(b.tel)}</a>`+
+  (b.status!=='Avbokad'?(confirmCx?`<div class="confirmBox" role="alert"><p><b>Avboka ${esc(b.namn)}?</b> Kunden får ett mejl.</p><div class="actions" style="margin-top:10px"><button class="btn" id="yes">Ja, avboka</button><button class="link" id="no">Nej, behåll</button></div></div>`:`<button class="link" id="cx">${b.typ==='forfragan'?'Avböj förfrågan':'Avboka bokningen'}</button>`):`<button class="link" id="undo">Ångra avbokning</button>`);
+ const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f;};
+ on('svar',()=>{store.update(b.id,{status:'Besvarad'});draw();open(b.id,true);});
+ a.querySelectorAll('[data-tpl]').forEach(t=>t.onclick=()=>{tpl=t.dataset.tpl;acts(b);a.querySelector(`[data-tpl="${tpl}"]`).focus();});
+ on('tSend',()=>{location.href=`mailto:${b.epost}?subject=${encodeURIComponent(document.getElementById('tSub').value)}&body=${encodeURIComponent(document.getElementById('tBody').value)}`;if(b.status==='Ny förfrågan'){store.update(b.id,{status:'Besvarad'});draw();}});
+ on('tCopy',async()=>{try{await navigator.clipboard.writeText(document.getElementById('tSub').value+'\n\n'+document.getElementById('tBody').value);document.getElementById('tLive').textContent='Texten är kopierad.';document.getElementById('tCopy').textContent='Kopierad ✓';}catch(e){document.getElementById('tBody').select();}});
+ on('cx',()=>{confirmCx=true;acts(b);document.getElementById('yes').focus();});
+ on('no',()=>{confirmCx=false;acts(b);document.getElementById('cx').focus();});
+ on('yes',()=>{store.update(b.id,{status:'Avbokad'});draw();open(b.id,true);});
+ on('undo',()=>{store.update(b.id,{status:b.typ==='forfragan'?'Ny förfrågan':'Bekräftad'});draw();open(b.id,true);});}
+function close(){const id=sel;sel=null;document.getElementById('det').hidden=true;draw();const r=document.querySelector(`.rowA[data-id="${id}"]`);if(r)r.focus();}
+document.getElementById('rows').addEventListener('click',e=>{const r=e.target.closest('.rowA');if(r)open(r.dataset.id,matchMedia('(max-width:1180px)').matches);});
+document.getElementById('week').addEventListener('click',e=>{const r=e.target.closest('.chip');if(r){open(r.dataset.id,matchMedia('(max-width:1180px)').matches);document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-current',c.dataset.id===r.dataset.id));}});
+document.querySelector('.seg[aria-label="Visa som"]').addEventListener('click',e=>{const t=e.target.closest('[data-view]');if(!t)return;view=t.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',x===t));draw();});
+document.getElementById('tabs').addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;draw();document.querySelector(`[data-tab="${tab}"]`).focus();}});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value;draw();});
+document.getElementById('reset').onclick=()=>{store.reset();sel=null;document.getElementById('det').hidden=true;draw();};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sel&&matchMedia('(max-width:1180px)').matches)close();});
+draw();
+/* senaste bokningen från hemsidan öppnas direkt (desktop) */
+const all0=store.all();const last=all0[all0.length-1];
+if(last&&matchMedia('(min-width:1181px)').matches)open(last.id,false);
+}
+</script>
+</body>
+</html>

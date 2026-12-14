@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event – Loimos</title>
+<meta name="description" content="Dans i logen, pizza och bärs, skotervåffelcafé och mer – kommande event på Loimos, Holmön.">
+<meta property="og:title" content="Event – Loimos">
+<meta property="og:description" content="Dans i logen, pizza och bärs, skotervåffelcafé och mer – kommande event på Loimos, Holmön.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://loimos-ten.vercel.app/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2A2420">
+
+<link rel="preload" href="../assets/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.evl{display:grid;gap:12px;margin-top:8px}
+.evi{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:24px;align-items:center;background:var(--sand50);border-radius:20px;padding:20px 24px}
+.evi .dt{font:600 46px/1 Fraunces,serif;color:var(--tall)}.evi .dt small{display:block;font:600 14px "DM Sans",sans-serif;color:var(--ljung);margin-top:4px}
+.evi p{color:var(--gra)}.evi .pr{font-weight:600;color:var(--tall);white-space:nowrap}
+.evi.past{opacity:.55}
+@media(max-width:700px){.evi{grid-template-columns:72px 1fr}.evi .pr{grid-column:2}.evi .dt{font-size:36px}}
+.cta{background:var(--ljung1);border-radius:24px;padding:28px 32px;margin-top:32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+</style>
+</head>
+<body data-page="event" data-base="../">
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<div id="nav"></div>
+<main id="main">
+<section class="phero"><div class="wrap grid">
+ <div><p class="kick">Event</p><h1>Händer på Loimos</h1><p class="lead">Öppna kvällar och fester för öbor och besökare när gården har plats. Kom som du är – de flesta event behöver ingen bokning.</p><div class="facts"><div><b>Året runt</b><span>även på vintern</span></div><div><b>Fri entré</b><span>på flera av eventen</span></div><div><b>Bokning</b><span>behövs inte – kom förbi</span></div></div><a class="here" href="../index.html#plats-10"><i>10</i>Paviljongen · plats 10 på kartan</a></div>
+ <div class="art rv"><img src="../img/b-event.webp" srcset="../img/b-event-s.webp 800w, ../img/b-event.webp 1400w" sizes="(max-width:700px) 60vw, 45vw" alt="Tecknad bild: dans i den åttkantiga paviljongen en sommarkväll med ljusslingor och norrsken, spelmän med fiol och gitarr, och gäster vid borden framför Logens upplysta bar."></div>
+</div></section>
+
+<section class="wrap band" style="padding-top:12px" aria-labelledby="evH"><h2 id="evH">Alla event</h2><p class="demo" style="margin-top:6px">Datumen är exempel.</p>
+ <div class="evl" id="evAll"></div>
+ <div class="cta"><div><h3>Vill ni ha ett eget event?</h3><p style="color:var(--gra)">Hyr hela Loimos för fest, bröllop eller kickoff.</p></div><a class="btn" href="../hela-loimos/index.html#boka">Skicka intresseanmälan →</a></div>
+</section>
+<div id="foot"></div>
+</main>
+<script src="../assets/site.js"></script>
+<script>
+{
+
+const {EVENTS,esc,parse,today}=L;
+document.getElementById('evAll').innerHTML=EVENTS.map(e=>{const d=parse(e.d);const past=e.d<today;return `<article class="evi${past?' past':''}"><div class="dt">${d.getDate()}<small>${new Intl.DateTimeFormat('sv-SE',{weekday:'short',month:'short',year:'numeric'}).format(d)}</small></div><div><h3>${esc(e.t)}${past?' <span class="demo">(har varit)</span>':''}</h3><p>${esc(e.tid)} · ${esc(e.var)}</p><p>${esc(e.txt)}</p></div><span class="pr">${esc(e.pris)}</span></article>`;}).join('');
+
+}
+</script>
+</body>
+</html>
