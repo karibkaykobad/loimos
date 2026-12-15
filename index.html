@@ -97,6 +97,7 @@
 .lay.aur{bottom:auto;height:31.24%;width:100%}
 .lay.aur{will-change:transform}
 .pimg{margin:0 0 10px;position:relative}#pop .x{z-index:3}.pimg img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px 14px 11px 13px;border:1.5px solid var(--ink2)}.pimg figcaption{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:999px;background:rgba(250,246,238,.92);font-size:12px;font-weight:600;color:var(--ink)}
+.nw{white-space:nowrap}
 </style>
 <header class="hero" id="top">
   <div class="stage intro0" id="stage">
@@ -121,9 +122,9 @@
     <p>En mötesplats året runt – en gratis färjetur från Umeå.</p>
   </div>
   <form class="book" id="quick" aria-label="Snabbokning av bastu">
-    <label>Bastu<select id="qTyp"><option value="gem">Gemensam · 250 kr/pers</option><option value="hel" selected>Hela bastun · 1 200 kr</option></select></label>
+    <label>Bastu<select id="qTyp"><option value="gem" selected>Gemensam · 250 kr/pers</option><option value="hel">Hela bastun · 1 200 kr</option></select></label>
     <label>Dag<select id="qDag"><option value="2027-08-14">Lör 14 aug 2027</option><option value="2027-08-15">Sön 15 aug 2027</option><option value="2027-08-20">Fre 20 aug 2027</option></select></label>
-    <label>Antal<select id="qAntal"><option>2 personer</option><option>4 personer</option><option selected>6 personer</option><option>8 personer</option></select></label>
+    <label>Antal<select id="qAntal"><option selected>2 personer</option><option>4 personer</option><option>6 personer</option><option>8 personer</option></select></label>
     <button class="btn" type="submit">Välj tid →</button>
   </form>
   
@@ -166,7 +167,7 @@ html.still .stamp .ringtxt{animation-play-state:paused}
   <p class="stampnote">Välkommen till Holmön.</p>
  </div>
   <div>
-    <p class="big" id="big">En mötesplats året runt där vi samlas kring <em class="k">elden</em>, bastun och <em class="k">havet</em> – en färjetur från Umeå.</p>
+    <p class="big" id="big">En mötesplats året runt där vi samlas kring <span class="nw"><em class="k">elden</em>,</span> bastun och <em class="k">havet</em> – en färjetur från Umeå.</p>
     <div class="ifacts">
       <div><strong>3</strong><span>bastur på sikt – först ut är den vedeldade, augusti 2027</span></div>
       <div><strong>45 min</strong><span>med gratis färja från Norrfjärden</span></div>

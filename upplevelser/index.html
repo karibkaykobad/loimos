@@ -53,7 +53,7 @@ const vv=(p,st)=>p.variants.find(x=>x[0]===st.variant)||p.variants[0];
 const unitTxt=p=>p.unit==='par'?'för två':'/ person';
 document.getElementById('pkCards').innerHTML=PACKAGES.map(p=>`<article class="card rv in" id="${p.id}"><div class="im"><img src="../${p.img}" srcset="../${p.img.replace('.webp','-s.webp')} 800w, ../${p.img} 1400w" sizes="(max-width:700px) 60vw, 30vw" alt="${esc(p.alt||'')}" loading="lazy" decoding="async"></div><div class="bd">
  <h3 style="font-size:28px">${esc(p.name)}</h3><p>${esc(p.short)}</p>
- <details><summary>Det här ingår</summary><ul>${p.incl.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></details>
+ <details><summary>Visa vad som ingår</summary><ul>${p.incl.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></details>
  <div class="ft"><span class="price">${p.variants?'från ':''}${kr(p.price)} <span class="demo">${unitTxt(p)}</span></span><button class="btn" data-pick="${p.id}">Välj datum</button></div></div></article>`).join('');
 const price=st=>{const p=byId(st.pkg);if(!p)return null;const v=p.variants?vv(p,st)[2]:p.price;return p.unit==='par'?v:v*st.antal;};
 const seatsLeft=(p,d)=>p.unit==='par'?(d.endsWith('15')?0:1):Math.max(0,p.max-((+d.slice(-2)*5)%p.max));

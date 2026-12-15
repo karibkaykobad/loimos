@@ -172,7 +172,7 @@ function chrome(){
   nav.outerHTML = `<nav class="nav" id="topnav" aria-label="Huvudmeny">
    <a class="logo" href="${url('index.html')}" aria-label="Loimos – till startsidan"><img class="mark" src="${url('img/logo-mark.webp')}" alt="" width="44" height="44"><span class="lw"><span class="ln">Loimos</span><span class="ls">Bastuträdgård · Holmön</span></span></a>
    <ul id="navlist">${NAV.map(([k,t,h]) => { const subs=NAVSUBS[k]; const cur=k===page||(k==='upplevelser'&&page==='aktiviteter');
-     return `<li class="${subs?'has':''}"><a href="${url(h)}"${cur?' aria-current="page"':''}><img class="nthumb" src="${url('img/'+NAVIMG[k])}" alt="" loading="lazy"><span class="nt">${t}</span><span class="nsub">${NAVSUB[k]}</span></a>${subs?`<ul class="sub" aria-label="${t}">${subs.map(([st,sh])=>`<li><a href="${url(sh)}"${(st==='Aktiviteter'&&page==='aktiviteter')?' aria-current="page"':''}>${st}</a></li>`).join('')}</ul>`:''}</li>`;}).join('')}<li class="nfoot"><span>Gratis färja från Norrfjärden, ca 45 min</span></li></ul>
+     return `<li class="${subs?'has':''}"><a href="${url(h)}"${cur?' aria-current="page"':''}><img class="nthumb" src="${url('img/'+NAVIMG[k])}" alt="" loading="lazy"><span class="nt">${t}</span><span class="nsub">${NAVSUB[k]}</span></a>${subs?`<ul class="sub" aria-label="${t}">${subs.map(([st,sh])=>`<li><a href="${url(sh)}"${(st==='Aktiviteter'&&page==='aktiviteter')?' aria-current="page"':''}>${st}</a></li>`).join('')}</ul>`:''}</li>`;}).join('')}<li class="nfoot"><a href="${url('index.html#hit')}"><span>Gratis färja från Norrfjärden, ca 45 min</span><b>Så hittar du hit →</b></a></li></ul>
    <div class="navR"><button class="menuBtn" id="menuBtn" aria-expanded="false" aria-controls="navlist">Meny</button><button type="button" class="btn" id="bokBtn" aria-expanded="false" aria-controls="bokPanel">Boka <span aria-hidden="true">▾</span></button></div>
    <div class="bokpanel" id="bokPanel" hidden><p class="bp-h">Vad vill du boka?</p>${bookHub('bp')}</div></nav>`;
   const t = document.getElementById('topnav'), b = document.getElementById('menuBtn');
@@ -207,7 +207,7 @@ function chrome(){
    <div><h2>Vi ses vid elden.</h2><p style="margin-top:12px">Loimos Bastuträdgård · Holmön, Umeå kommun</p></div>
    <div><p class="t">Hit</p><p>Gratis färja från Norrfjärden, ca 45 min. Ställs färjan in flyttar vi er bokning utan kostnad.</p></div>
    <div><p class="t">Boka</p><ul>${NAV.map(([k,t,h]) => `<li><a href="${url(h)}">${t}</a></li>`).join('')}</ul></div>
-   <div><p class="t">Mer</p><ul><li><a href="${url('aktiviteter/index.html')}">Aktiviteter</a></li><li><a href="${url('index.html#garden')}">Karta över gården</a></li><li><a href="${url('index.html#om')}">Om Loimos</a></li><li><a href="${url('admin/index.html')}">Admin (demo)</a></li><li><button class="link" id="motionBtn" style="padding:0;min-height:32px" aria-pressed="false">Pausa rörelse</button></li></ul></div>
+   <div><p class="t">Mer</p><ul><li><a href="${url('aktiviteter/index.html')}">Aktiviteter</a></li><li><a href="${url('index.html#hit')}">Hitta hit</a></li><li><a href="${url('index.html#garden')}">Karta över gården</a></li><li><a href="${url('index.html#om')}">Om Loimos</a></li><li><a href="${url('admin/index.html')}">Admin (demo)</a></li><li><button class="link" id="motionBtn" style="padding:0;min-height:32px" aria-pressed="false">Pausa rörelse</button></li></ul></div>
   </div><p class="demo" style="margin-top:28px">Skolprojekt · exempeldata, priser och datum är påhittade.</p></footer>`;
  riseLogo();
 }
@@ -286,7 +286,7 @@ function Flow(el, cfg){
     if (st.step > 0 && cfg.validate && Object.keys(cfg.validate(st)).length) st.step = 0; } } catch(_) {} }
  const saveDraft = () => { try { if (st.step < 3 && snap(Object.assign({}, st, {step:0})) !== snap(Object.assign(JSON.parse(START), {step:0}))) sessionStorage.setItem(DKEY, JSON.stringify({t: Date.now(), st: JSON.parse(snap(st))})); else sessionStorage.removeItem(DKEY); } catch(_) {} };
  const demo = (new URLSearchParams(location.search).get('demo') || (()=>{ try { return sessionStorage.getItem('loimos-demo') || ''; } catch(_) { return ''; } })());
- function go(n){ st.step = n; errs = {}; fail = null; restored = false; render(); const h = el.querySelector('.fmain h2'); if (h){ el.scrollIntoView({behavior: motion.still?'auto':'smooth', block:'start'}); h.focus({preventScroll:true}); } }
+ function go(n){ st.step = n; errs = {}; fail = null; restored = false; render(); const h = el.querySelector('.fmain h2, .done h2, h2'); if (h){ if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex','-1'); el.scrollIntoView({behavior: motion.still?'auto':'smooth', block:'start'}); h.focus({preventScroll:true}); } }
  function summary(){
   const rows = cfg.summary(st).filter(Boolean);
   const tot = cfg.total ? cfg.total(st) : null;
@@ -329,6 +329,7 @@ function Flow(el, cfg){
  function render(){
   const fid = document.activeElement && document.activeElement.id;
   if (st.step < 3) saveDraft();
+  el.dataset.step = st.step;
   el.innerHTML = stepper() + (st.step<3 ? `<div class="fgrid"><div class="fmain">${body()}</div>${summary()}</div>` : body());
   if (st.step===0){ cfg.choose(el.querySelector('#choose'), st, () => { if (Object.keys(errs).length) errs = cfg.validate ? cfg.validate(st) : {}; render(); }, errs);
    el.querySelector('#next').onclick = () => { errs = cfg.validate ? cfg.validate(st) : {}; if (Object.keys(errs).length){ render(); const f = el.querySelector('[aria-invalid=true]') || el.querySelector('#e-step'); if (f && f.focus) f.focus(); } else go(1); }; }

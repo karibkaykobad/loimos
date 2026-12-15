@@ -555,3 +555,17 @@ nav.subnav{z-index:30}
 button{color:inherit}
 
 .subnav{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+/* användartest: tydlig signifier på utfällbara listor */
+details>summary{list-style:none;gap:10px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"";flex:none;width:9px;height:9px;margin-left:2px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+@media(prefers-reduced-motion:reduce){details>summary::after{transition:none}}
+/* användartest: på mobilen visas inte sammanfattningen två gånger i granska-steget */
+@media(max-width:900px){[data-step="2"] .sum{display:none}}
+/* användartest: färjeraden i mobilmenyn leder till Hitta hit */
+.nfoot a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:inherit}
+.nfoot a b{font:600 15px "DM Sans",system-ui,sans-serif;color:var(--tall);text-decoration:underline;text-underline-offset:3px}
+.nav #navlist .nfoot a{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;padding:0!important;min-height:0!important;background:transparent!important;border:0!important;box-shadow:none!important;width:100%}
+.nav #navlist .nfoot a span{font:inherit;color:inherit}
+.nav #navlist .nfoot a span{color:var(--ljung)}

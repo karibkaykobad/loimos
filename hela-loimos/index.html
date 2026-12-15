@@ -129,7 +129,7 @@ window.__hela=Flow(document.getElementById('boka'),{
   <div class="grp"><h3>2. När och hur länge?</h3><p class="hint" style="margin-top:-4px">Välj första dagen. Antal dagar fyller i resten av perioden.</p>
   <div class="calwrap">${CAL.html(st)}
    <div class="calside"><div class="field"><span style="font-weight:500">Antal dagar</span>${counter('dg',st.dagar,1,7,'Antal dagar')}</div>
-    <div class="field"><span style="font-weight:500" id="lg">Antal gäster</span>${counter('gs',+st.gaster||0,0,150,'Antal gäster')}<p class="hint">Upp till 150 gäster. Över 20 ökar det med 5, över 50 med 10.</p><p class="err" id="e-gaster">${esc(errs.gaster||'')}</p></div>
+    <div class="field"><span style="font-weight:500" id="lg">Antal gäster</span>${counter('gs',+st.gaster||0,0,150,'Antal gäster')}<p class="hint">Upp till 150 gäster. Plus och minus hoppar 5 åt gången över 20 gäster, och 10 åt gången över 50.</p><p class="err" id="e-gaster">${esc(errs.gaster||'')}</p></div>
     <div class="period" aria-live="polite"><span class="kick" style="margin:0">Er period</span><b>${esc(rangeText(st))}</b></div>
     <p class="err" id="e-datum">${esc(errs.datum||'')}</p></div></div></div>
   <fieldset class="grp"><legend><h3>3. Behöver ni övernattning?</h3></legend><div class="checks">${[['nej','Nej'],['ja','Ja']].map(([v,t])=>`<label class="chk"><input type="radio" name="sova" value="${v}" id="sv-${v}"${st.sova===v?' checked':''}> ${t}</label>`).join('')}</div>
