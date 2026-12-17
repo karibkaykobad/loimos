@@ -569,3 +569,21 @@ details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
 .nav #navlist .nfoot a{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;padding:0!important;min-height:0!important;background:transparent!important;border:0!important;box-shadow:none!important;width:100%}
 .nav #navlist .nfoot a span{font:inherit;color:inherit}
 .nav #navlist .nfoot a span{color:var(--ljung)}
+
+/* ===== Feedback 17 dec: tydligare sektioner och kort som inte ser ut som knappar =====
+   1) Infokort får tunn, ljus kontur och ingen tryckskugga. Tryckskuggan
+      (det knapp-lika) finns kvar bara på sånt som går att klicka på (Jakobs lag).
+   2) Varannan sektion på startsidan får egen bakgrund, så att det som hör
+      ihop ramas in (gestaltlagen om gemensam yta / common region). */
+body .pcard,body .arrive li,body .evrow,body .tile,body .card,body .facts div,body .info,body .review,body .sum{
+ box-shadow:none;border:1.5px solid rgba(42,36,32,.22);border-radius:12px 15px 11px 14px/14px 11px 15px 12px}
+body .tile .im{box-shadow:none;border:0;border-radius:11px 14px 0 0}
+body .pcard img{border:0}
+
+#boka-hub,#garden,section[aria-label="Camping och hela Loimos"],#runt{
+ position:relative;isolation:isolate;padding-top:clamp(56px,8vw,110px)!important;padding-bottom:clamp(56px,8vw,110px)!important;margin:0}
+#boka-hub::before,#garden::before,section[aria-label="Camping och hela Loimos"]::before,#runt::before{
+ content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;z-index:-1;
+ border-top:2px solid rgba(42,36,32,.14);border-bottom:2px solid rgba(42,36,32,.14)}
+#boka-hub::before,section[aria-label="Camping och hela Loimos"]::before{background:rgba(250,246,238,.78)}
+#garden::before,#runt::before{background:rgba(220,227,168,.38)}
